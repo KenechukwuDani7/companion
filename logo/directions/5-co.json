@@ -1,0 +1,40 @@
+{
+ "name": "Companion",
+ "title": "Co",
+ "idea": "The c of companion, with the o filled in as the bubble that sits beside it.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "glyph",
+   "text": "c",
+   "font": "Bagel Fat One",
+   "weight": 400,
+   "x": 1,
+   "y": 36,
+   "cap": 30
+  },
+  {
+   "shape": "circle",
+   "cx": 36,
+   "cy": 24,
+   "r": 11
+  }
+ ],
+ "wordmark": {
+  "text": "companion",
+  "font": "Bagel Fat One",
+  "weight": 400,
+  "tracking": 0
+ },
+ "lockup": {
+  "mark_scale": 1.3,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#141414",
+  "paper": "#F2EDE6",
+  "accent": "#F2A0B5",
+  "neutral": "#6B6B6B",
+  "tint": "#ECECEA"
+ }
+}

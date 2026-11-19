@@ -1,0 +1,5 @@
+.venv/
+refs/
+photos/
+refs-dropped/
+node_modules/

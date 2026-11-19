@@ -1,0 +1,56 @@
+{
+ "direction": "Trail",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "4.79 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "16.89:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "10.44:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.038",
+   "pass_at": "< 0.731",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.038,
+   "ref": "refs/arena/logotype-logomark/32404294.jpg"
+  },
+  {
+   "score": 0.0089,
+   "ref": "refs/arena/marks-monograms-symbols/14716742.jpg"
+  },
+  {
+   "score": 0.0082,
+   "ref": "refs/arena/logotype-logomark/32404301.jpg"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.3399,
+  "32": 0.3407,
+  "64": 0.3426,
+  "512": 0.3433
+ },
+ "ok": true
+}

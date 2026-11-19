@@ -1,0 +1,35 @@
+{
+ "source": "Are.na set (68 measured) for range; leaning from the person's sheet: simple, solid, one or two pieces",
+ "target": {
+  "components": [
+   1,
+   3
+  ],
+  "counters": [
+   0,
+   1
+  ],
+  "solidity": [
+   0.5,
+   0.85
+  ],
+  "coverage": [
+   0.4,
+   0.7
+  ],
+  "compactness": [
+   8,
+   20
+  ],
+  "corners": [
+   0,
+   30
+  ],
+  "stroke_at_16px_min": 2.0
+ },
+ "leanings": [
+  "solid shapes over line work",
+  "no more than three primitives",
+  "must read at 16 px as a favicon and as the floating bubble itself"
+ ]
+}

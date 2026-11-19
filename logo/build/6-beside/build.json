@@ -1,0 +1,46 @@
+{
+ "name": "Companion",
+ "grid": 48,
+ "mark_box": [
+  9.0,
+  4.0,
+  42.0,
+  44.0
+ ],
+ "guides": {
+  "x": [
+   9.0,
+   25.0,
+   28.0,
+   35.0,
+   42.0
+  ],
+  "y": [
+   4.0,
+   11.0,
+   16.0,
+   18.0,
+   44.0
+  ]
+ },
+ "wordmark": {
+  "text": "companion",
+  "font": "Space Grotesk",
+  "weight": 500,
+  "cap": 700,
+  "licence": "/home/ichaka/Desktop/companion/logo/fonts/spacegrotesk/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Space Grotesk": "/home/ichaka/Desktop/companion/logo/fonts/spacegrotesk/OFL.txt"
+ },
+ "title": "Beside",
+ "idea": "You, and the bubble at your shoulder: an i for Ichaka that is also two figures side by side.",
+ "palette": {
+  "ink": "#141414",
+  "paper": "#ECECEA",
+  "accent": "#EFD27A",
+  "neutral": "#6B6B6B",
+  "tint": "#F2EDE6"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Companion",
+ "assistant": "Ichaka",
+ "what": "Personal assistant app for one person: goals, routine, meals, weight, OPay spending and inboxes, with a voice assistant (Ichaka) that floats over every app as a draggable bubble.",
+ "idea": "The floating bubble that is the assistant, and its shadow: something that stays beside you.",
+ "references": "One sheet of famous simple marks shown in chat (not on disk; used as a leaning only, never traced or measured).",
+ "lives": "Android app icon first, then ichaka-companion.web.app",
+ "palette_source": "app/lib/ui/theme.dart Palette",
+ "defaults_taken": [
+  "mark and wordmark",
+  "one colour plus one accent from the app palette",
+  "wordmark reads 'Companion'"
+ ]
+}

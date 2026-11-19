@@ -1,0 +1,33 @@
+# One-off vision comparison on Bedrock (us-east-1). Run with:
+#   .venv/bin/python bench.py --config vision-scan.yaml --suite vision --runs 3 --results-dir results/vision-scan
+rate_limits_per_minute:
+  bedrock: 100
+settings:
+  max_tokens: 4096
+  image: fixtures/food.jpg
+  app_data: fixtures/app_data.json
+targets:
+  - {name: nemotron-nano-2-vl (current), provider: bedrock, model_id: "nvidia.nemotron-nano-12b-v2",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: claude-haiku-5.5, provider: bedrock, model_id: "us.anthropic.claude-haiku-5-5",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: claude-haiku-4.5, provider: bedrock, model_id: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: gpt-6-luna, provider: bedrock, model_id: "us.openai.gpt-6-luna",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: qwen3-vl-235b, provider: bedrock, model_id: "qwen.qwen3-vl-235b-a22b",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: llama4-maverick, provider: bedrock, model_id: "us.meta.llama4-maverick-17b-instruct-v1:0",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: nova-lite, provider: bedrock, model_id: "us.amazon.nova-lite-v1:0",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: nova-2-lite, provider: bedrock, model_id: "us.amazon.nova-2-lite-v1:0",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: gemma-3-27b, provider: bedrock, model_id: "google.gemma-3-27b-it",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: gemma-4-31b (mantle), provider: bedrock, model_id: "google.gemma-4-31b",
+     base_url: "https://bedrock-mantle.${BEDROCK_REGION}.api.aws/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: ministral-3-14b, provider: bedrock, model_id: "mistral.ministral-3-14b-instruct",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}
+  - {name: mistral-large-3, provider: bedrock, model_id: "mistral.mistral-large-3-675b-instruct",
+     base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1", api_key_env: BEDROCK_API_KEY, supports_vision: true}

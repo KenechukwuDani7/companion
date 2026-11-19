@@ -1,0 +1,7 @@
+node_modules
+dist
+scripts
+src/**/*.test.ts
+src/test
+*.log
+.env*

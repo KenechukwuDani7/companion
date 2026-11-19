@@ -1,0 +1,167 @@
+{
+ "references": 68,
+ "different_pairs": 2278,
+ "same_logo_twice": [],
+ "measures": {
+  "overlap": {
+   "limit": 0.275,
+   "caught": {
+    "turned 4\u00b0": 1.0,
+    "thicker": 0.985,
+    "thinner": 1.0,
+    "stretched 10%": 0.985,
+    "mirrored": 1.0,
+    "part cut away": 1.0,
+    "part added": 1.0,
+    "three at once": 0.971
+   }
+  },
+  "edges": {
+   "limit": 18.1,
+   "caught": {
+    "turned 4\u00b0": 1.0,
+    "thicker": 0.985,
+    "thinner": 0.985,
+    "stretched 10%": 1.0,
+    "mirrored": 1.0,
+    "part cut away": 0.985,
+    "part added": 1.0,
+    "three at once": 0.882
+   }
+  },
+  "hash": {
+   "limit": 0.683,
+   "caught": {
+    "turned 4\u00b0": 0.985,
+    "thicker": 0.941,
+    "thinner": 1.0,
+    "stretched 10%": 1.0,
+    "mirrored": 1.0,
+    "part cut away": 0.985,
+    "part added": 0.926,
+    "three at once": 0.838
+   }
+  },
+  "similarity": {
+   "limit": 0.699,
+   "caught": {
+    "turned 4\u00b0": 1.0,
+    "thicker": 0.985,
+    "thinner": 0.985,
+    "stretched 10%": 1.0,
+    "mirrored": 1.0,
+    "part cut away": 0.985,
+    "part added": 1.0,
+    "three at once": 0.926
+   }
+  }
+ },
+ "fused": {
+  "weights": [
+   12.3535,
+   -9.0645,
+   4.3965,
+   -6.3077
+  ],
+  "features": [
+   "overlap",
+   "edges/100",
+   "hash"
+  ],
+  "limit": 0.7311,
+  "held_out_caught": {
+   "turned 4\u00b0": 1.0,
+   "thicker": 0.971,
+   "thinner": 1.0,
+   "stretched 10%": 0.971,
+   "mirrored": 1.0,
+   "part cut away": 0.941,
+   "part added": 1.0,
+   "three at once": 0.912
+  },
+  "false_alarm": "share of references whose nearest other reference reaches the limit",
+  "nearest_median": 0.2787,
+  "in_sample_caught": {
+   "turned 4\u00b0": 1.0,
+   "thicker": 0.941,
+   "thinner": 0.985,
+   "stretched 10%": 0.985,
+   "mirrored": 1.0,
+   "part cut away": 0.956,
+   "part added": 1.0,
+   "three at once": 0.838
+  }
+ },
+ "limit": 0.7311,
+ "score": "fused",
+ "verdict": {
+  "single edits caught": 0.941,
+  "three at once caught": 0.912
+ },
+ "closest_different": [
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/51448468.jpg",
+   "b": "refs/arena/logotype-logomark/33168550.jpg",
+   "overlap": 0.404,
+   "edges": 7.6,
+   "hash": 0.651,
+   "similarity": 0.874
+  },
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/23467889.jpg",
+   "b": "refs/arena/design-logomark-wordmark-symbol/51448819.jpg",
+   "overlap": 0.337,
+   "edges": 7.6,
+   "hash": 0.683,
+   "similarity": 0.873
+  },
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/29016332.png",
+   "b": "refs/arena/design-logomark-wordmark-symbol/51448634.jpg",
+   "overlap": 0.253,
+   "edges": 7.7,
+   "hash": 0.746,
+   "similarity": 0.871
+  },
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/29016332.png",
+   "b": "refs/arena/logotype-logomark/33168550.jpg",
+   "overlap": 0.237,
+   "edges": 8.0,
+   "hash": 0.524,
+   "similarity": 0.866
+  },
+  {
+   "a": "refs/arena/marks-monograms-symbols/31814590.jpg",
+   "b": "refs/arena/marks-monograms-symbols/42795910.jpg",
+   "overlap": 0.361,
+   "edges": 8.0,
+   "hash": 0.683,
+   "similarity": 0.866
+  },
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/29016340.webp",
+   "b": "refs/arena/design-logomark-wordmark-symbol/51448634.jpg",
+   "overlap": 0.331,
+   "edges": 8.2,
+   "hash": 0.746,
+   "similarity": 0.863
+  },
+  {
+   "a": "refs/arena/logotype-logomark/33168550.jpg",
+   "b": "refs/arena/marks-monograms-symbols/42795910.jpg",
+   "overlap": 0.29,
+   "edges": 8.4,
+   "hash": 0.714,
+   "similarity": 0.86
+  },
+  {
+   "a": "refs/arena/design-logomark-wordmark-symbol/29016332.png",
+   "b": "refs/arena/design-logomark-wordmark-symbol/51448468.jpg",
+   "overlap": 0.249,
+   "edges": 8.5,
+   "hash": 0.619,
+   "similarity": 0.858
+  }
+ ]
+}

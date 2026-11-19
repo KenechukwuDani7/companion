@@ -1,0 +1,19 @@
+# One-off vision comparison on NVIDIA's free API. Run with:
+#   .venv/bin/python bench.py --config vision-scan-nvidia.yaml --suite vision --runs 3 --results-dir results/vision-scan
+rate_limits_per_minute:
+  nvidia: 40
+settings:
+  max_tokens: 4096
+  image: fixtures/food.jpg
+  app_data: fixtures/app_data.json
+targets:
+  - {name: nv/nemotron-3.5-super-vl (planned), provider: nvidia, model_id: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     base_url: "https://integrate.api.nvidia.com/v1", api_key_env: NVIDIA_API_KEY, supports_vision: true}
+  - {name: nv/nemotron-3-nano-omni (agent), provider: nvidia, model_id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+     base_url: "https://integrate.api.nvidia.com/v1", api_key_env: NVIDIA_API_KEY, supports_vision: true}
+  - {name: nv/gemma-4-31b, provider: nvidia, model_id: "google/gemma-4-31b-it",
+     base_url: "https://integrate.api.nvidia.com/v1", api_key_env: NVIDIA_API_KEY, supports_vision: true}
+  - {name: nv/kimi-k3.1-pro, provider: nvidia, model_id: "moonshotai/kimi-k3.1-pro",
+     base_url: "https://integrate.api.nvidia.com/v1", api_key_env: NVIDIA_API_KEY, supports_vision: true}
+  - {name: nv/mistral-large-4, provider: nvidia, model_id: "mistralai/mistral-large-4-1t-a52b",
+     base_url: "https://integrate.api.nvidia.com/v1", api_key_env: NVIDIA_API_KEY, supports_vision: true}

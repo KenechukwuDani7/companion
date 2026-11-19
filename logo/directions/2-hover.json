@@ -1,0 +1,39 @@
+{
+ "name": "Companion",
+ "title": "Hover",
+ "idea": "The bubble floats above everything you open, with its shadow on the floor beneath it.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "circle",
+   "cx": 24,
+   "cy": 17,
+   "r": 13
+  },
+  {
+   "shape": "rect",
+   "x": 12,
+   "y": 36,
+   "w": 24,
+   "h": 5,
+   "r": 2.5
+  }
+ ],
+ "wordmark": {
+  "text": "Companion",
+  "font": "Instrument Serif",
+  "weight": 400,
+  "tracking": 0
+ },
+ "lockup": {
+  "mark_scale": 1.5,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#141414",
+  "paper": "#FFFFFF",
+  "accent": "#B9A8FF",
+  "neutral": "#A3A3A3",
+  "tint": "#ECECEA"
+ }
+}

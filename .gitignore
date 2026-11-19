@@ -1,0 +1,29 @@
+# Secrets and keys
+.env
+.env.*
+!.env.example
+.env.bak*
+client_secret*.json
+gmail-client*.json
+*.pem
+*.key
+*.jks
+*.keystore
+google-services.json
+service-account*.json
+
+# Tooling and caches
+.venv/
+__pycache__/
+node_modules/
+.firebase/
+.DS_Store
+
+# Test output and private samples
+results/
+backend/.private/
+app/.shots/
+
+# Personal photos and AWS budget/infra backups
+food.jpeg
+infra/backups/

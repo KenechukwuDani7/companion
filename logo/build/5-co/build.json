@@ -1,0 +1,42 @@
+{
+ "name": "Companion",
+ "grid": 48,
+ "mark_box": [
+  1.744,
+  13.0,
+  47.0,
+  36.124
+ ],
+ "guides": {
+  "x": [
+   25.0,
+   36.0,
+   47.0
+  ],
+  "y": [
+   13.0,
+   24.0,
+   35.0
+  ]
+ },
+ "wordmark": {
+  "text": "companion",
+  "font": "Bagel Fat One",
+  "weight": 400,
+  "cap": 726,
+  "licence": "/home/ichaka/Desktop/companion/logo/fonts/bagelfatone/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Bagel Fat One": "/home/ichaka/Desktop/companion/logo/fonts/bagelfatone/OFL.txt"
+ },
+ "title": "Co",
+ "idea": "The c of companion, with the o filled in as the bubble that sits beside it.",
+ "palette": {
+  "ink": "#141414",
+  "paper": "#F2EDE6",
+  "accent": "#F2A0B5",
+  "neutral": "#6B6B6B",
+  "tint": "#ECECEA"
+ }
+}

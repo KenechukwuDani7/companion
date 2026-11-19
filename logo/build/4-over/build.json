@@ -1,0 +1,48 @@
+{
+ "name": "Companion",
+ "grid": 48,
+ "mark_box": [
+  2.0,
+  3.5,
+  44.5,
+  46.0
+ ],
+ "guides": {
+  "x": [
+   2.0,
+   21.0,
+   25.5,
+   34.0,
+   35.0,
+   44.5
+  ],
+  "y": [
+   3.5,
+   13.0,
+   14.0,
+   22.5,
+   27.0,
+   46.0
+  ]
+ },
+ "wordmark": {
+  "text": "companion",
+  "font": "Unbounded",
+  "weight": 500,
+  "cap": 750,
+  "licence": "/home/ichaka/Desktop/companion/logo/fonts/unbounded/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Unbounded": "/home/ichaka/Desktop/companion/logo/fonts/unbounded/OFL.txt"
+ },
+ "title": "Over",
+ "idea": "The bubble sits over the corner of the app, the way Ichaka floats over whatever is open.",
+ "palette": {
+  "ink": "#141414",
+  "paper": "#FFFFFF",
+  "accent": "#5ED39A",
+  "neutral": "#6B6B6B",
+  "tint": "#F5F5F4"
+ }
+}

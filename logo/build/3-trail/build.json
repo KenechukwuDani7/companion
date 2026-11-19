@@ -1,0 +1,54 @@
+{
+ "name": "Companion",
+ "grid": 48,
+ "mark_box": [
+  1.5,
+  4.0,
+  44.0,
+  46.5
+ ],
+ "guides": {
+  "x": [
+   1.5,
+   4.5,
+   6.0,
+   7.5,
+   12.5,
+   18.0,
+   19.0,
+   31.0,
+   44.0
+  ],
+  "y": [
+   4.0,
+   17.0,
+   29.0,
+   30.0,
+   35.5,
+   40.5,
+   42.0,
+   43.5,
+   46.5
+  ]
+ },
+ "wordmark": {
+  "text": "companion",
+  "font": "Syne",
+  "weight": 700,
+  "cap": 650,
+  "licence": "/home/ichaka/Desktop/companion/logo/fonts/syne/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Syne": "/home/ichaka/Desktop/companion/logo/fonts/syne/OFL.txt"
+ },
+ "title": "Trail",
+ "idea": "The bubble dragged across the screen, leaving two smaller copies of itself behind.",
+ "palette": {
+  "ink": "#141414",
+  "paper": "#F5F5F4",
+  "accent": "#FFB27A",
+  "neutral": "#6B6B6B",
+  "tint": "#F2EDE6"
+ }
+}

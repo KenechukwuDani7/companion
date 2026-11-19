@@ -1,0 +1,74 @@
+# One entry per model/provider pair.
+#
+# Fill in every `model_id` after running:   python bench.py list-models --filter nemotron
+# Targets with an empty model_id (or a missing API key) are skipped with a warning.
+#
+# base_url may contain ${ENV_VAR}; it is expanded from the environment / .env.
+#
+# Bedrock (verified against AWS docs, "Chat Completions API" page):
+#   base URL : https://bedrock-runtime.{region}.amazonaws.com/openai/v1
+#   auth     : Authorization: Bearer <Amazon Bedrock API key>   (the openai SDK sends this from api_key)
+#   Some models on bedrock-runtime must be called through an inference profile ID
+#   (e.g. "us.<vendor>.<model>" or "global.<vendor>.<model>"). list-models prints both kinds.
+#
+# Optional per-target keys:
+#   extra_body:               dict merged into every request body.
+#   thinking_off_extra_body:  dict merged into the body when you pass --no-think. Left empty on purpose:
+#                             the correct switch differs per provider/model, so put in the one your
+#                             provider documents (nothing is guessed). Without it, --no-think only warns.
+#   supports_stream_usage:    false if the endpoint rejects stream_options (default true; the harness
+#                             also auto-disables it, loudly, on a 400 that mentions stream_options).
+#   name:                     label used in tables (default "<provider>/<model_id>").
+
+rate_limits_per_minute:      # the harness stays strictly below these (rpm - 1)
+  bedrock: 100
+  nvidia: 40
+
+settings:
+  max_tokens: 4096                   # reasoning models spend a lot on thinking; 1024 truncated them (finish=length)
+  web_url: "https://en.wikipedia.org/wiki/Lagos"     # <- page for the `web` suite ("Summarise this page: <URL>")
+  web_max_chars: 12000               # scraped markdown is truncated to this before going back to the model
+  image: fixtures/food.jpg
+  app_data: fixtures/app_data.json
+
+targets:
+  # ---- Nemotron 3 Nano 30B ----
+  - name: bedrock/nemotron-3-nano-30b
+    provider: bedrock
+    base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1"
+    api_key_env: BEDROCK_API_KEY
+    model_id: "nvidia.nemotron-nano-3-30b"
+    supports_vision: false
+    supports_tools: true
+  - name: nvidia/nemotron-3-nano-30b
+    provider: nvidia
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: NVIDIA_API_KEY
+    model_id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    supports_vision: false
+    supports_tools: true
+
+  # ---- Nemotron 3 Super 120B ----
+  - name: bedrock/nemotron-3-super-120b
+    provider: bedrock
+    base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1"
+    api_key_env: BEDROCK_API_KEY
+    model_id: "nvidia.nemotron-super-3-120b"
+    supports_vision: false
+    supports_tools: true
+  - name: nvidia/nemotron-3-super-120b
+    provider: nvidia
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key_env: NVIDIA_API_KEY
+    model_id: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    supports_vision: false
+    supports_tools: true
+
+  # ---- Nemotron Nano 2 VL (vision): Bedrock only; NVIDIA's catalog has no Nano 2 VL ----
+  - name: bedrock/nemotron-nano-2-vl
+    provider: bedrock
+    base_url: "https://bedrock-runtime.${BEDROCK_REGION}.amazonaws.com/openai/v1"
+    api_key_env: BEDROCK_API_KEY
+    model_id: "nvidia.nemotron-nano-12b-v2"
+    supports_vision: true
+    supports_tools: true

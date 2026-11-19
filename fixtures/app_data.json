@@ -1,0 +1,472 @@
+{
+ "profile": {
+  "name": "Demo User",
+  "age": 29,
+  "sex": "male",
+  "height_cm": 178,
+  "activity_level": "moderately active (gym 4x/week, desk job)",
+  "timezone": "Africa/Lagos"
+ },
+ "goals": [
+  {
+   "name": "Lose fat",
+   "target_weight_kg": 72.0,
+   "target_date": "2027-02-28",
+   "target_rate_kg_per_week": 0.4,
+   "daily_kcal_target": 2300,
+   "daily_protein_target_g": 140
+  },
+  {
+   "name": "Data science course",
+   "weekly_hours": 5,
+   "next_milestone": "Finish module 4 by 2026-11-30"
+  },
+  {
+   "name": "Gym",
+   "weekly_hours": 6,
+   "sessions_per_week": 4
+  }
+ ],
+ "weigh_ins": [
+  {
+   "date": "2026-10-05",
+   "kg": 79.8
+  },
+  {
+   "date": "2026-10-12",
+   "kg": 79.4
+  },
+  {
+   "date": "2026-10-19",
+   "kg": 79.1
+  },
+  {
+   "date": "2026-10-26",
+   "kg": 78.9
+  },
+  {
+   "date": "2026-11-02",
+   "kg": 78.6
+  },
+  {
+   "date": "2026-11-09",
+   "kg": 78.5
+  },
+  {
+   "date": "2026-11-14",
+   "kg": 78.4
+  }
+ ],
+ "meals_last_14_days": [
+  {
+   "date": "2026-11-01",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "jollof rice with grilled chicken",
+     "kcal": 689
+    },
+    {
+     "slot": "dinner",
+     "food": "egusi soup with pounded yam",
+     "kcal": 786
+    },
+    {
+     "slot": "snack",
+     "food": "groundnuts (30g)",
+     "kcal": 194
+    }
+   ],
+   "total_kcal": 1669
+  },
+  {
+   "date": "2026-11-02",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "chicken salad wrap",
+     "kcal": 488
+    },
+    {
+     "slot": "dinner",
+     "food": "grilled fish with vegetables",
+     "kcal": 421
+    },
+    {
+     "slot": "snack",
+     "food": "plantain chips",
+     "kcal": 177
+    }
+   ],
+   "total_kcal": 1086
+  },
+  {
+   "date": "2026-11-03",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "beans and plantain",
+     "kcal": 680
+    },
+    {
+     "slot": "dinner",
+     "food": "egusi soup with pounded yam",
+     "kcal": 813
+    }
+   ],
+   "total_kcal": 1493
+  },
+  {
+   "date": "2026-11-04",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "beans and plantain",
+     "kcal": 605
+    },
+    {
+     "slot": "dinner",
+     "food": "grilled fish with vegetables",
+     "kcal": 447
+    },
+    {
+     "slot": "snack",
+     "food": "plantain chips",
+     "kcal": 188
+    }
+   ],
+   "total_kcal": 1240
+  },
+  {
+   "date": "2026-11-05",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "2 eggs on toast with avocado",
+     "kcal": 353
+    },
+    {
+     "slot": "lunch",
+     "food": "beans and plantain",
+     "kcal": 647
+    },
+    {
+     "slot": "dinner",
+     "food": "egusi soup with pounded yam",
+     "kcal": 810
+    },
+    {
+     "slot": "snack",
+     "food": "groundnuts (30g)",
+     "kcal": 202
+    }
+   ],
+   "total_kcal": 2012
+  },
+  {
+   "date": "2026-11-06",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "chicken salad wrap",
+     "kcal": 520
+    },
+    {
+     "slot": "dinner",
+     "food": "pasta with tomato sauce",
+     "kcal": 594
+    },
+    {
+     "slot": "snack",
+     "food": "plantain chips",
+     "kcal": 216
+    }
+   ],
+   "total_kcal": 1330
+  },
+  {
+   "date": "2026-11-07",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "2 eggs on toast with avocado",
+     "kcal": 350
+    },
+    {
+     "slot": "lunch",
+     "food": "rice and stew with fish",
+     "kcal": 717
+    },
+    {
+     "slot": "dinner",
+     "food": "pasta with tomato sauce",
+     "kcal": 563
+    },
+    {
+     "slot": "snack",
+     "food": "plantain chips",
+     "kcal": 206
+    }
+   ],
+   "total_kcal": 1836
+  },
+  {
+   "date": "2026-11-08",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "chicken salad wrap",
+     "kcal": 501
+    },
+    {
+     "slot": "dinner",
+     "food": "yam porridge",
+     "kcal": 579
+    }
+   ],
+   "total_kcal": 1080
+  },
+  {
+   "date": "2026-11-09",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "oats with banana and peanut butter",
+     "kcal": 451
+    },
+    {
+     "slot": "lunch",
+     "food": "rice and stew with fish",
+     "kcal": 693
+    },
+    {
+     "slot": "dinner",
+     "food": "yam porridge",
+     "kcal": 636
+    }
+   ],
+   "total_kcal": 1780
+  },
+  {
+   "date": "2026-11-10",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "oats with banana and peanut butter",
+     "kcal": 391
+    },
+    {
+     "slot": "lunch",
+     "food": "rice and stew with fish",
+     "kcal": 710
+    },
+    {
+     "slot": "dinner",
+     "food": "egusi soup with pounded yam",
+     "kcal": 747
+    },
+    {
+     "slot": "snack",
+     "food": "protein shake",
+     "kcal": 193
+    }
+   ],
+   "total_kcal": 2041
+  },
+  {
+   "date": "2026-11-11",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "greek yoghurt with honey and berries",
+     "kcal": 299
+    },
+    {
+     "slot": "lunch",
+     "food": "rice and stew with fish",
+     "kcal": 652
+    },
+    {
+     "slot": "dinner",
+     "food": "pasta with tomato sauce",
+     "kcal": 565
+    }
+   ],
+   "total_kcal": 1516
+  },
+  {
+   "date": "2026-11-12",
+   "meals": [
+    {
+     "slot": "lunch",
+     "food": "jollof rice with grilled chicken",
+     "kcal": 707
+    },
+    {
+     "slot": "dinner",
+     "food": "yam porridge",
+     "kcal": 576
+    },
+    {
+     "slot": "snack",
+     "food": "apple",
+     "kcal": 105
+    }
+   ],
+   "total_kcal": 1388
+  },
+  {
+   "date": "2026-11-13",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "oats with banana and peanut butter",
+     "kcal": 401
+    },
+    {
+     "slot": "lunch",
+     "food": "chicken salad wrap",
+     "kcal": 531
+    },
+    {
+     "slot": "dinner",
+     "food": "yam porridge",
+     "kcal": 577
+    },
+    {
+     "slot": "snack",
+     "food": "plantain chips",
+     "kcal": 240
+    }
+   ],
+   "total_kcal": 1749
+  },
+  {
+   "date": "2026-11-14",
+   "meals": [
+    {
+     "slot": "breakfast",
+     "food": "greek yoghurt with honey and berries",
+     "kcal": 298
+    },
+    {
+     "slot": "lunch",
+     "food": "beans and plantain",
+     "kcal": 619
+    },
+    {
+     "slot": "dinner",
+     "food": "egusi soup with pounded yam",
+     "kcal": 762
+    },
+    {
+     "slot": "snack",
+     "food": "apple",
+     "kcal": 84
+    }
+   ],
+   "total_kcal": 1763
+  }
+ ],
+ "timetable": [
+  {
+   "day": "Mon",
+   "blocks": [
+    {
+     "time": "07:00-08:00",
+     "what": "Gym"
+    },
+    {
+     "time": "09:00-17:00",
+     "what": "Work"
+    },
+    {
+     "time": "19:00-20:30",
+     "what": "Course block"
+    }
+   ]
+  },
+  {
+   "day": "Tue",
+   "blocks": [
+    {
+     "time": "09:00-17:00",
+     "what": "Work"
+    },
+    {
+     "time": "18:00-19:00",
+     "what": "Gym"
+    }
+   ]
+  },
+  {
+   "day": "Wed",
+   "blocks": [
+    {
+     "time": "07:00-08:00",
+     "what": "Gym"
+    },
+    {
+     "time": "09:00-17:00",
+     "what": "Work"
+    },
+    {
+     "time": "19:00-20:30",
+     "what": "Course block"
+    }
+   ]
+  },
+  {
+   "day": "Thu",
+   "blocks": [
+    {
+     "time": "09:00-17:00",
+     "what": "Work"
+    },
+    {
+     "time": "18:00-19:00",
+     "what": "Gym"
+    }
+   ]
+  },
+  {
+   "day": "Fri",
+   "blocks": [
+    {
+     "time": "09:00-15:00",
+     "what": "Work"
+    },
+    {
+     "time": "17:00-18:30",
+     "what": "Gym"
+    }
+   ]
+  },
+  {
+   "day": "Sat",
+   "blocks": [
+    {
+     "time": "10:00-12:00",
+     "what": "Course block"
+    },
+    {
+     "time": "16:00-17:30",
+     "what": "Gym"
+    }
+   ]
+  },
+  {
+   "day": "Sun",
+   "blocks": [
+    {
+     "time": "11:00-12:30",
+     "what": "Meal prep"
+    },
+    {
+     "time": "16:00-17:00",
+     "what": "Weekly review"
+    }
+   ]
+  }
+ ]
+}

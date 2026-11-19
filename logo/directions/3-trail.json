@@ -1,0 +1,43 @@
+{
+ "name": "Companion",
+ "title": "Trail",
+ "idea": "The bubble dragged across the screen, leaving two smaller copies of itself behind.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "circle",
+   "cx": 31,
+   "cy": 17,
+   "r": 13
+  },
+  {
+   "shape": "circle",
+   "cx": 12.5,
+   "cy": 35.5,
+   "r": 6.5
+  },
+  {
+   "shape": "circle",
+   "cx": 4.5,
+   "cy": 43.5,
+   "r": 3
+  }
+ ],
+ "wordmark": {
+  "text": "companion",
+  "font": "Syne",
+  "weight": 700,
+  "tracking": -10
+ },
+ "lockup": {
+  "mark_scale": 1.5,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#141414",
+  "paper": "#F5F5F4",
+  "accent": "#FFB27A",
+  "neutral": "#6B6B6B",
+  "tint": "#F2EDE6"
+ }
+}

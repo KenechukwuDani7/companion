@@ -1,0 +1,2641 @@
+{
+ "unit": "per 1000 of the mark's height",
+ "references": [
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/23467889.jpg",
+   "usable": true,
+   "separation": 0.9816783476722449,
+   "ink_colours": 2,
+   "reversed": true,
+   "aspect": 5.699,
+   "coverage": 0.458,
+   "solidity": 0.4844,
+   "stroke": 90.2,
+   "stroke_contrast": 1.2,
+   "components": 16,
+   "counters": 10,
+   "counter_shares": [
+    0.3936,
+    0.0426,
+    0.0371,
+    0.0307,
+    0.0271,
+    0.0193
+   ],
+   "symmetry": {
+    "mirror": 0.336,
+    "flip": 0.635,
+    "turn": 0.328
+   },
+   "compactness": 124.86,
+   "corners": 123,
+   "centre_offset": [
+    -0.034,
+    -0.09
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/28711100.webp",
+   "usable": true,
+   "separation": 0.9893776817569563,
+   "ink_colours": 2,
+   "reversed": true,
+   "aspect": 3.747,
+   "coverage": 0.3096,
+   "solidity": 0.3292,
+   "stroke": 99.4,
+   "stroke_contrast": 3.25,
+   "components": 4,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.204,
+    "flip": 0.296,
+    "turn": 0.139
+   },
+   "compactness": 30.91,
+   "corners": 34,
+   "centre_offset": [
+    -0.042,
+    0.016
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29015981.png",
+   "usable": true,
+   "separation": 0.9820357773885403,
+   "ink_colours": 3,
+   "reversed": true,
+   "aspect": 5.099,
+   "coverage": 0.255,
+   "solidity": 0.3283,
+   "stroke": 93.2,
+   "stroke_contrast": 1.25,
+   "components": 11,
+   "counters": 3,
+   "counter_shares": [
+    0.0697,
+    0.0694,
+    0.0223
+   ],
+   "symmetry": {
+    "mirror": 0.161,
+    "flip": 0.421,
+    "turn": 0.151
+   },
+   "compactness": 51.57,
+   "corners": 93,
+   "centre_offset": [
+    0.049,
+    0.065
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29016332.png",
+   "usable": true,
+   "separation": 0.9587103855998813,
+   "ink_colours": 4,
+   "reversed": false,
+   "aspect": 10.191,
+   "coverage": 0.3774,
+   "solidity": 0.3802,
+   "stroke": 153.4,
+   "stroke_contrast": 2.5,
+   "components": 10,
+   "counters": 6,
+   "counter_shares": [
+    0.1421,
+    0.1185,
+    0.052,
+    0.0513,
+    0.037,
+    0.0346
+   ],
+   "symmetry": {
+    "mirror": 0.209,
+    "flip": 0.506,
+    "turn": 0.218
+   },
+   "compactness": 58.42,
+   "corners": 83,
+   "centre_offset": [
+    -0.019,
+    0.012
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29016340.webp",
+   "usable": true,
+   "separation": 0.9908041670433876,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 11.23,
+   "coverage": 0.4623,
+   "solidity": 0.4697,
+   "stroke": 270.3,
+   "stroke_contrast": 1.11,
+   "components": 5,
+   "counters": 1,
+   "counter_shares": [
+    0.0117
+   ],
+   "symmetry": {
+    "mirror": 0.542,
+    "flip": 0.564,
+    "turn": 0.443
+   },
+   "compactness": 28.91,
+   "corners": 47,
+   "centre_offset": [
+    -0.092,
+    -0.008
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29046008.webp",
+   "usable": true,
+   "separation": 0.9716161063775676,
+   "ink_colours": 3,
+   "reversed": true,
+   "aspect": 1.522,
+   "coverage": 0.1319,
+   "solidity": 0.2198,
+   "stroke": 10.8,
+   "stroke_contrast": 4.24,
+   "components": 54,
+   "counters": 14,
+   "counter_shares": [
+    0.0117,
+    0.0079,
+    0.0079,
+    0.0078,
+    0.0078,
+    0.0071
+   ],
+   "symmetry": {
+    "mirror": 0.162,
+    "flip": 0.174,
+    "turn": 0.134
+   },
+   "compactness": 85.61,
+   "corners": 429,
+   "centre_offset": [
+    0.057,
+    0.024
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29159057.jpg",
+   "usable": true,
+   "separation": 0.9925796574432751,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 0.703,
+   "coverage": 0.4347,
+   "solidity": 0.4843,
+   "stroke": 39.3,
+   "stroke_contrast": 5.2,
+   "components": 6,
+   "counters": 5,
+   "counter_shares": [
+    0.3279,
+    0.013,
+    0.0107,
+    0.0095,
+    0.0052
+   ],
+   "symmetry": {
+    "mirror": 0.793,
+    "flip": 0.313,
+    "turn": 0.312
+   },
+   "compactness": 26.12,
+   "corners": 78,
+   "centre_offset": [
+    0.024,
+    -0.009
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29159071.jpg",
+   "usable": true,
+   "separation": 0.9839021584180097,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 5.273,
+   "coverage": 0.3379,
+   "solidity": 0.354,
+   "stroke": 72.7,
+   "stroke_contrast": 2.02,
+   "components": 26,
+   "counters": 12,
+   "counter_shares": [
+    0.1149,
+    0.018,
+    0.018,
+    0.0176,
+    0.0169,
+    0.0156
+   ],
+   "symmetry": {
+    "mirror": 0.218,
+    "flip": 0.365,
+    "turn": 0.211
+   },
+   "compactness": 87.73,
+   "corners": 223,
+   "centre_offset": [
+    -0.005,
+    -0.012
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/29457366.webp",
+   "usable": false,
+   "why": "too many colours (9), likely a photo"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/31838123.jpg",
+   "usable": true,
+   "separation": 0.986136620828453,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 6.705,
+   "coverage": 0.2705,
+   "solidity": 0.2853,
+   "stroke": 100.7,
+   "stroke_contrast": 1.6,
+   "components": 6,
+   "counters": 3,
+   "counter_shares": [
+    0.2713,
+    0.2099,
+    0.0345
+   ],
+   "symmetry": {
+    "mirror": 0.186,
+    "flip": 0.459,
+    "turn": 0.215
+   },
+   "compactness": 59.57,
+   "corners": 51,
+   "centre_offset": [
+    0.009,
+    -0.003
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/32170150.png",
+   "usable": true,
+   "separation": 0.9933438082416958,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 2.672,
+   "coverage": 0.4444,
+   "solidity": 0.5447,
+   "stroke": 153.0,
+   "stroke_contrast": 1.95,
+   "components": 6,
+   "counters": 4,
+   "counter_shares": [
+    0.0198,
+    0.0181,
+    0.017,
+    0.0103
+   ],
+   "symmetry": {
+    "mirror": 0.363,
+    "flip": 0.418,
+    "turn": 0.311
+   },
+   "compactness": 18.43,
+   "corners": 39,
+   "centre_offset": [
+    -0.006,
+    -0.009
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/32691147.webp",
+   "usable": false,
+   "why": "not flat (separation 0.80)"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/32960273.png",
+   "usable": false,
+   "why": "no ink found"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/35717326.png",
+   "usable": true,
+   "separation": 0.9748588459829112,
+   "ink_colours": 2,
+   "reversed": true,
+   "aspect": 4.158,
+   "coverage": 0.3143,
+   "solidity": 0.3811,
+   "stroke": 71.9,
+   "stroke_contrast": 3.5,
+   "components": 8,
+   "counters": 34,
+   "counter_shares": [
+    0.0715,
+    0.0238,
+    0.0035,
+    0.0035,
+    0.0031,
+    0.0031
+   ],
+   "symmetry": {
+    "mirror": 0.298,
+    "flip": 0.413,
+    "turn": 0.274
+   },
+   "compactness": 66.39,
+   "corners": 116,
+   "centre_offset": [
+    -0.027,
+    -0.041
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/35717356.png",
+   "usable": true,
+   "separation": 0.9828924806376338,
+   "ink_colours": 2,
+   "reversed": true,
+   "aspect": 5.32,
+   "coverage": 0.3872,
+   "solidity": 0.4274,
+   "stroke": 155.3,
+   "stroke_contrast": 1.49,
+   "components": 7,
+   "counters": 4,
+   "counter_shares": [
+    0.0842,
+    0.0842,
+    0.0335,
+    0.0334
+   ],
+   "symmetry": {
+    "mirror": 0.416,
+    "flip": 0.326,
+    "turn": 0.254
+   },
+   "compactness": 34.17,
+   "corners": 94,
+   "centre_offset": [
+    0.078,
+    0.001
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/35717366.png",
+   "usable": true,
+   "separation": 0.9946360132049071,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 4.434,
+   "coverage": 0.7217,
+   "solidity": 0.7784,
+   "stroke": 215.4,
+   "stroke_contrast": 7.38,
+   "components": 2,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.647,
+    "flip": 0.831,
+    "turn": 0.652
+   },
+   "compactness": 9.55,
+   "corners": 67,
+   "centre_offset": [
+    0.014,
+    0.016
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/45638845.jpeg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.13)"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/47343340.png",
+   "usable": true,
+   "separation": 0.9779470368352589,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 0.839,
+   "coverage": 0.1901,
+   "solidity": 0.2461,
+   "stroke": 21.1,
+   "stroke_contrast": 2.41,
+   "components": 2,
+   "counters": 5,
+   "counter_shares": [
+    0.1562,
+    0.1459,
+    0.0889,
+    0.0768,
+    0.0621
+   ],
+   "symmetry": {
+    "mirror": 0.146,
+    "flip": 0.168,
+    "turn": 0.151
+   },
+   "compactness": 110.7,
+   "corners": 38,
+   "centre_offset": [
+    0.02,
+    0.042
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51085792.jpg",
+   "usable": true,
+   "separation": 0.9818467731915368,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 7.217,
+   "coverage": 0.253,
+   "solidity": 0.2852,
+   "stroke": 98.1,
+   "stroke_contrast": 2.22,
+   "components": 11,
+   "counters": 7,
+   "counter_shares": [
+    0.1499,
+    0.1498,
+    0.0934,
+    0.0694,
+    0.0646,
+    0.0235
+   ],
+   "symmetry": {
+    "mirror": 0.167,
+    "flip": 0.249,
+    "turn": 0.137
+   },
+   "compactness": 56.88,
+   "corners": 76,
+   "centre_offset": [
+    -0.066,
+    -0.021
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51448468.jpg",
+   "usable": true,
+   "separation": 0.9899134020120077,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 7.57,
+   "coverage": 0.5313,
+   "solidity": 0.6176,
+   "stroke": 251.7,
+   "stroke_contrast": 2.25,
+   "components": 8,
+   "counters": 3,
+   "counter_shares": [
+    0.0467,
+    0.0077,
+    0.0024
+   ],
+   "symmetry": {
+    "mirror": 0.424,
+    "flip": 0.604,
+    "turn": 0.4
+   },
+   "compactness": 19.51,
+   "corners": 64,
+   "centre_offset": [
+    0.052,
+    -0.015
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51448517.jpg",
+   "usable": true,
+   "separation": 0.9923986301343178,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 3.668,
+   "coverage": 0.355,
+   "solidity": 0.369,
+   "stroke": 139.0,
+   "stroke_contrast": 1.2,
+   "components": 5,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.532,
+    "flip": 0.57,
+    "turn": 0.471
+   },
+   "compactness": 26.29,
+   "corners": 41,
+   "centre_offset": [
+    -0.06,
+    -0.05
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51448634.jpg",
+   "usable": true,
+   "separation": 0.9867665779796578,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 8.904,
+   "coverage": 0.3557,
+   "solidity": 0.4238,
+   "stroke": 165.0,
+   "stroke_contrast": 1.86,
+   "components": 9,
+   "counters": 4,
+   "counter_shares": [
+    0.0356,
+    0.0348,
+    0.0348,
+    0.0113
+   ],
+   "symmetry": {
+    "mirror": 0.439,
+    "flip": 0.271,
+    "turn": 0.186
+   },
+   "compactness": 34.34,
+   "corners": 77,
+   "centre_offset": [
+    -0.045,
+    0.022
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51448819.jpg",
+   "usable": true,
+   "separation": 0.9825802167133559,
+   "ink_colours": 2,
+   "reversed": true,
+   "aspect": 6.507,
+   "coverage": 0.5675,
+   "solidity": 0.5587,
+   "stroke": 227.3,
+   "stroke_contrast": 1.14,
+   "components": 6,
+   "counters": 1,
+   "counter_shares": [
+    0.0277
+   ],
+   "symmetry": {
+    "mirror": 0.649,
+    "flip": 0.563,
+    "turn": 0.513
+   },
+   "compactness": 28.12,
+   "corners": 61,
+   "centre_offset": [
+    -0.016,
+    0.017
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/design-logomark-wordmark-symbol/51993538.jpg",
+   "usable": true,
+   "separation": 0.9926602361109477,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 3.475,
+   "coverage": 0.4532,
+   "solidity": 0.5209,
+   "stroke": 173.7,
+   "stroke_contrast": 1.25,
+   "components": 1,
+   "counters": 3,
+   "counter_shares": [
+    0.0982,
+    0.0466,
+    0.0214
+   ],
+   "symmetry": {
+    "mirror": 0.673,
+    "flip": 0.314,
+    "turn": 0.289
+   },
+   "compactness": 17.36,
+   "corners": 34,
+   "centre_offset": [
+    0.067,
+    -0.024
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/1801359.png",
+   "usable": true,
+   "separation": 0.9917848656790746,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 3.466,
+   "coverage": 0.6074,
+   "solidity": 0.7312,
+   "stroke": 241.5,
+   "stroke_contrast": 15.0,
+   "components": 7,
+   "counters": 6,
+   "counter_shares": [
+    0.0334,
+    0.0191,
+    0.019,
+    0.0078,
+    0.0026,
+    0.0023
+   ],
+   "symmetry": {
+    "mirror": 0.612,
+    "flip": 0.619,
+    "turn": 0.611
+   },
+   "compactness": 17.44,
+   "corners": 71,
+   "centre_offset": [
+    -0.002,
+    -0.029
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/19649763.png",
+   "usable": true,
+   "separation": 0.9935338856763787,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 2.143,
+   "coverage": 0.6416,
+   "solidity": 0.6409,
+   "stroke": 78.6,
+   "stroke_contrast": 4.83,
+   "components": 3,
+   "counters": 22,
+   "counter_shares": [
+    0.0882,
+    0.0691,
+    0.069,
+    0.0672,
+    0.0672,
+    0.0272
+   ],
+   "symmetry": {
+    "mirror": 0.702,
+    "flip": 0.436,
+    "turn": 0.421
+   },
+   "compactness": 50.59,
+   "corners": 96,
+   "centre_offset": [
+    -0.042,
+    -0.0
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/19939209.png",
+   "usable": true,
+   "separation": 0.9773703483693109,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 0.892,
+   "coverage": 0.3596,
+   "solidity": 0.4074,
+   "stroke": 31.9,
+   "stroke_contrast": 5.0,
+   "components": 23,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.216,
+    "flip": 0.461,
+    "turn": 0.204
+   },
+   "compactness": 99.3,
+   "corners": 60,
+   "centre_offset": [
+    -0.005,
+    0.006
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/21644491.gif",
+   "usable": true,
+   "separation": 0.9770183004223552,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.744,
+   "coverage": 0.2421,
+   "solidity": 0.3004,
+   "stroke": 59.3,
+   "stroke_contrast": 1.2,
+   "components": 7,
+   "counters": 2,
+   "counter_shares": [
+    0.0466,
+    0.0248
+   ],
+   "symmetry": {
+    "mirror": 0.208,
+    "flip": 0.214,
+    "turn": 0.173
+   },
+   "compactness": 41.22,
+   "corners": 59,
+   "centre_offset": [
+    -0.115,
+    -0.104
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/21883505.png",
+   "usable": true,
+   "separation": 0.9904898074723987,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.437,
+   "coverage": 0.4989,
+   "solidity": 0.5523,
+   "stroke": 106.1,
+   "stroke_contrast": 1.74,
+   "components": 2,
+   "counters": 4,
+   "counter_shares": [
+    0.019,
+    0.0067,
+    0.0039,
+    0.0038
+   ],
+   "symmetry": {
+    "mirror": 0.384,
+    "flip": 0.345,
+    "turn": 0.362
+   },
+   "compactness": 19.27,
+   "corners": 56,
+   "centre_offset": [
+    0.042,
+    -0.047
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/28027796.jpg",
+   "usable": true,
+   "separation": 0.9935849171777784,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 0.69,
+   "coverage": 0.2743,
+   "solidity": 0.3091,
+   "stroke": 43.0,
+   "stroke_contrast": 6.0,
+   "components": 2,
+   "counters": 2,
+   "counter_shares": [
+    0.7498,
+    0.5996
+   ],
+   "symmetry": {
+    "mirror": 0.407,
+    "flip": 0.16,
+    "turn": 0.134
+   },
+   "compactness": 24.67,
+   "corners": 24,
+   "centre_offset": [
+    -0.01,
+    -0.009
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/30140092.jpg",
+   "usable": false,
+   "why": "too many colours (11), likely a photo"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/34285264.jpg",
+   "usable": true,
+   "separation": 0.9865376473289077,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 3.197,
+   "coverage": 0.2434,
+   "solidity": 0.2721,
+   "stroke": 57.8,
+   "stroke_contrast": 1.2,
+   "components": 1,
+   "counters": 4,
+   "counter_shares": [
+    1.9295,
+    0.6469,
+    0.2198,
+    0.0594
+   ],
+   "symmetry": {
+    "mirror": 0.593,
+    "flip": 0.665,
+    "turn": 0.546
+   },
+   "compactness": 73.44,
+   "corners": 17,
+   "centre_offset": [
+    0.01,
+    -0.034
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/34285267.jpg",
+   "usable": true,
+   "separation": 0.997384484404882,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.026,
+   "coverage": 0.6965,
+   "solidity": 0.7023,
+   "stroke": 102.6,
+   "stroke_contrast": 21.0,
+   "components": 3,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.593,
+    "flip": 0.497,
+    "turn": 0.733
+   },
+   "compactness": 9.23,
+   "corners": 20,
+   "centre_offset": [
+    -0.041,
+    -0.004
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/34285277.jpg",
+   "usable": true,
+   "separation": 0.9953323154708054,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.0,
+   "coverage": 0.2887,
+   "solidity": 0.287,
+   "stroke": 14.0,
+   "stroke_contrast": 16.59,
+   "components": 1,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.22,
+    "flip": 0.5,
+    "turn": 0.22
+   },
+   "compactness": 7.91,
+   "corners": 14,
+   "centre_offset": [
+    0.022,
+    0.184
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/34724676.jpg",
+   "usable": false,
+   "why": "too many colours (11), likely a photo"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/36450522.jpg",
+   "usable": false,
+   "why": "too many colours (11), likely a photo"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/36645423.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.75)"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/38380545.png",
+   "usable": true,
+   "separation": 0.9918303516316213,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 0.873,
+   "coverage": 0.319,
+   "solidity": 0.3266,
+   "stroke": 43.9,
+   "stroke_contrast": 9.15,
+   "components": 6,
+   "counters": 2,
+   "counter_shares": [
+    0.0258,
+    0.0058
+   ],
+   "symmetry": {
+    "mirror": 0.613,
+    "flip": 0.214,
+    "turn": 0.219
+   },
+   "compactness": 30.96,
+   "corners": 42,
+   "centre_offset": [
+    0.03,
+    -0.007
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/38456447.jpg",
+   "usable": true,
+   "separation": 0.9854878839490699,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 0.884,
+   "coverage": 0.5246,
+   "solidity": 0.5468,
+   "stroke": 65.9,
+   "stroke_contrast": 11.94,
+   "components": 11,
+   "counters": 4,
+   "counter_shares": [
+    0.0059,
+    0.0026,
+    0.0025,
+    0.0022
+   ],
+   "symmetry": {
+    "mirror": 0.386,
+    "flip": 0.395,
+    "turn": 0.283
+   },
+   "compactness": 22.96,
+   "corners": 96,
+   "centre_offset": [
+    -0.046,
+    -0.0
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/40778748.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.84)"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/41679657.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.75)"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/41679661.jpg",
+   "usable": false,
+   "why": "too many colours (16), likely a photo"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/43682711.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.22)"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/51609574.png",
+   "usable": false,
+   "why": "too many colours (10), likely a photo"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/5661640.jpg",
+   "usable": true,
+   "separation": 0.9926153319124926,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 4.416,
+   "coverage": 0.7168,
+   "solidity": 0.7586,
+   "stroke": 311.7,
+   "stroke_contrast": 1.37,
+   "components": 5,
+   "counters": 3,
+   "counter_shares": [
+    0.0298,
+    0.021,
+    0.0073
+   ],
+   "symmetry": {
+    "mirror": 0.638,
+    "flip": 0.814,
+    "turn": 0.613
+   },
+   "compactness": 12.6,
+   "corners": 36,
+   "centre_offset": [
+    -0.004,
+    0.002
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/gd-logos-marks-symbols/9576349.jpg",
+   "usable": true,
+   "separation": 0.9677925526539888,
+   "ink_colours": 3,
+   "reversed": true,
+   "aspect": 0.78,
+   "coverage": 0.2284,
+   "solidity": 0.2645,
+   "stroke": 27.1,
+   "stroke_contrast": 2.5,
+   "components": 5,
+   "counters": 5,
+   "counter_shares": [
+    0.2749,
+    0.2743,
+    0.2602,
+    0.0797,
+    0.0585
+   ],
+   "symmetry": {
+    "mirror": 0.214,
+    "flip": 0.414,
+    "turn": 0.181
+   },
+   "compactness": 69.89,
+   "corners": 46,
+   "centre_offset": [
+    -0.02,
+    -0.028
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/10103408.png",
+   "usable": true,
+   "separation": 0.9871599344519837,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 2.933,
+   "coverage": 0.601,
+   "solidity": 0.6189,
+   "stroke": 76.7,
+   "stroke_contrast": 9.69,
+   "components": 20,
+   "counters": 7,
+   "counter_shares": [
+    0.0259,
+    0.0112,
+    0.0069,
+    0.0068,
+    0.0066,
+    0.0066
+   ],
+   "symmetry": {
+    "mirror": 0.639,
+    "flip": 0.367,
+    "turn": 0.335
+   },
+   "compactness": 34.07,
+   "corners": 167,
+   "centre_offset": [
+    -0.13,
+    -0.004
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/12883564.jpg",
+   "usable": true,
+   "separation": 0.9950904945333794,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 0.615,
+   "coverage": 0.5615,
+   "solidity": 0.6113,
+   "stroke": 51.1,
+   "stroke_contrast": 9.59,
+   "components": 6,
+   "counters": 4,
+   "counter_shares": [
+    0.0032,
+    0.0022,
+    0.0022,
+    0.0022
+   ],
+   "symmetry": {
+    "mirror": 0.404,
+    "flip": 0.637,
+    "turn": 0.413
+   },
+   "compactness": 28.89,
+   "corners": 132,
+   "centre_offset": [
+    -0.003,
+    -0.052
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/16619396.png",
+   "usable": true,
+   "separation": 0.9965027393813438,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.491,
+   "coverage": 0.4423,
+   "solidity": 0.561,
+   "stroke": 89.6,
+   "stroke_contrast": 7.67,
+   "components": 4,
+   "counters": 1,
+   "counter_shares": [
+    0.7716
+   ],
+   "symmetry": {
+    "mirror": 0.501,
+    "flip": 0.481,
+    "turn": 0.512
+   },
+   "compactness": 14.89,
+   "corners": 25,
+   "centre_offset": [
+    -0.013,
+    0.005
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/22027623.webp",
+   "usable": true,
+   "separation": 0.979292290656488,
+   "ink_colours": 4,
+   "reversed": false,
+   "aspect": 4.027,
+   "coverage": 0.3683,
+   "solidity": 0.3835,
+   "stroke": 178.9,
+   "stroke_contrast": 3.16,
+   "components": 3,
+   "counters": 1,
+   "counter_shares": [
+    0.3968
+   ],
+   "symmetry": {
+    "mirror": 0.609,
+    "flip": 0.496,
+    "turn": 0.443
+   },
+   "compactness": 19.31,
+   "corners": 8,
+   "centre_offset": [
+    -0.0,
+    -0.014
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/31090140.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.30)"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/32404294.jpg",
+   "usable": true,
+   "separation": 0.9902400752324954,
+   "ink_colours": 3,
+   "reversed": false,
+   "aspect": 0.996,
+   "coverage": 0.3821,
+   "solidity": 0.5904,
+   "stroke": 110.7,
+   "stroke_contrast": 2.47,
+   "components": 2,
+   "counters": 4,
+   "counter_shares": [
+    0.0324,
+    0.0192,
+    0.0174,
+    0.0081
+   ],
+   "symmetry": {
+    "mirror": 0.347,
+    "flip": 0.361,
+    "turn": 0.254
+   },
+   "compactness": 7.15,
+   "corners": 28,
+   "centre_offset": [
+    -0.058,
+    -0.009
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/32404301.jpg",
+   "usable": true,
+   "separation": 0.9928442352744903,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 1.167,
+   "coverage": 0.702,
+   "solidity": 0.7462,
+   "stroke": 85.7,
+   "stroke_contrast": 4.88,
+   "components": 1,
+   "counters": 13,
+   "counter_shares": [
+    0.0576,
+    0.0053,
+    0.0053,
+    0.0053,
+    0.0053,
+    0.0053
+   ],
+   "symmetry": {
+    "mirror": 0.51,
+    "flip": 0.593,
+    "turn": 0.534
+   },
+   "compactness": 7.73,
+   "corners": 55,
+   "centre_offset": [
+    -0.065,
+    0.078
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/33168550.jpg",
+   "usable": true,
+   "separation": 0.956021089176949,
+   "ink_colours": 4,
+   "reversed": false,
+   "aspect": 8.735,
+   "coverage": 0.4315,
+   "solidity": 0.4448,
+   "stroke": 235.3,
+   "stroke_contrast": 2.75,
+   "components": 11,
+   "counters": 1,
+   "counter_shares": [
+    0.0201
+   ],
+   "symmetry": {
+    "mirror": 0.418,
+    "flip": 0.445,
+    "turn": 0.317
+   },
+   "compactness": 28.35,
+   "corners": 79,
+   "centre_offset": [
+    0.074,
+    -0.013
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/35793164.jpg",
+   "usable": true,
+   "separation": 0.9794471590656173,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.625,
+   "coverage": 0.2395,
+   "solidity": 0.3147,
+   "stroke": 38.3,
+   "stroke_contrast": 1.49,
+   "components": 7,
+   "counters": 7,
+   "counter_shares": [
+    1.8884,
+    0.0837,
+    0.0799,
+    0.0077,
+    0.0075,
+    0.0069
+   ],
+   "symmetry": {
+    "mirror": 0.603,
+    "flip": 0.626,
+    "turn": 0.802
+   },
+   "compactness": 79.98,
+   "corners": 56,
+   "centre_offset": [
+    -0.001,
+    -0.004
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/37248799.jpg",
+   "usable": true,
+   "separation": 0.9855106323507391,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 0.766,
+   "coverage": 0.3096,
+   "solidity": 0.3995,
+   "stroke": 38.1,
+   "stroke_contrast": 6.22,
+   "components": 3,
+   "counters": 3,
+   "counter_shares": [
+    0.2557,
+    0.0832,
+    0.0113
+   ],
+   "symmetry": {
+    "mirror": 0.309,
+    "flip": 0.168,
+    "turn": 0.253
+   },
+   "compactness": 32.48,
+   "corners": 67,
+   "centre_offset": [
+    0.052,
+    0.006
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/37552757.png",
+   "usable": true,
+   "separation": 0.9489190824619363,
+   "ink_colours": 5,
+   "reversed": false,
+   "aspect": 2.248,
+   "coverage": 0.3749,
+   "solidity": 0.4048,
+   "stroke": 6.8,
+   "stroke_contrast": 5.0,
+   "components": 11,
+   "counters": 7,
+   "counter_shares": [
+    0.6607,
+    0.008,
+    0.0076,
+    0.0053,
+    0.004,
+    0.0028
+   ],
+   "symmetry": {
+    "mirror": 0.411,
+    "flip": 0.311,
+    "turn": 0.199
+   },
+   "compactness": 63.92,
+   "corners": 243,
+   "centre_offset": [
+    -0.018,
+    -0.041
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/37810233.png",
+   "usable": true,
+   "separation": 0.99186577626087,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.214,
+   "coverage": 0.3549,
+   "solidity": 0.5409,
+   "stroke": 84.0,
+   "stroke_contrast": 2.8,
+   "components": 1,
+   "counters": 4,
+   "counter_shares": [
+    0.0502,
+    0.037,
+    0.0107,
+    0.0085
+   ],
+   "symmetry": {
+    "mirror": 0.378,
+    "flip": 0.333,
+    "turn": 0.334
+   },
+   "compactness": 17.7,
+   "corners": 35,
+   "centre_offset": [
+    -0.059,
+    -0.052
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/38523309.jpg",
+   "usable": true,
+   "separation": 0.9893159320545588,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.003,
+   "coverage": 0.3048,
+   "solidity": 0.324,
+   "stroke": 26.4,
+   "stroke_contrast": 6.15,
+   "components": 17,
+   "counters": 10,
+   "counter_shares": [
+    0.4569,
+    0.0698,
+    0.0646,
+    0.0601,
+    0.0568,
+    0.05
+   ],
+   "symmetry": {
+    "mirror": 0.432,
+    "flip": 0.176,
+    "turn": 0.171
+   },
+   "compactness": 67.74,
+   "corners": 259,
+   "centre_offset": [
+    -0.055,
+    -0.008
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/38523314.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.85)"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/38523315.jpg",
+   "usable": true,
+   "separation": 0.9918038066500955,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.001,
+   "coverage": 0.443,
+   "solidity": 0.5238,
+   "stroke": 158.8,
+   "stroke_contrast": 6.66,
+   "components": 1,
+   "counters": 1,
+   "counter_shares": [
+    0.6644
+   ],
+   "symmetry": {
+    "mirror": 0.966,
+    "flip": 0.393,
+    "turn": 0.393
+   },
+   "compactness": 5.97,
+   "corners": 0,
+   "centre_offset": [
+    0.081,
+    -0.0
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/38523322.jpg",
+   "usable": true,
+   "separation": 0.9416785604897977,
+   "ink_colours": 5,
+   "reversed": true,
+   "aspect": 0.284,
+   "coverage": 0.1943,
+   "solidity": 0.2308,
+   "stroke": 9.1,
+   "stroke_contrast": 3.81,
+   "components": 7,
+   "counters": 14,
+   "counter_shares": [
+    0.0089,
+    0.0085,
+    0.0076,
+    0.0047,
+    0.0045,
+    0.0041
+   ],
+   "symmetry": {
+    "mirror": 0.086,
+    "flip": 0.169,
+    "turn": 0.094
+   },
+   "compactness": 108.68,
+   "corners": 132,
+   "centre_offset": [
+    0.0,
+    0.112
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/38836805.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.49)"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/43496809.png",
+   "usable": true,
+   "separation": 0.937267480202862,
+   "ink_colours": 5,
+   "reversed": true,
+   "aspect": 1.79,
+   "coverage": 0.3184,
+   "solidity": 0.3497,
+   "stroke": 58.5,
+   "stroke_contrast": 2.27,
+   "components": 9,
+   "counters": 6,
+   "counter_shares": [
+    0.3224,
+    0.1783,
+    0.0177,
+    0.0152,
+    0.0152,
+    0.0094
+   ],
+   "symmetry": {
+    "mirror": 0.305,
+    "flip": 0.176,
+    "turn": 0.156
+   },
+   "compactness": 62.28,
+   "corners": 105,
+   "centre_offset": [
+    0.015,
+    0.025
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/45812636.jpeg",
+   "usable": true,
+   "separation": 0.9879094814560844,
+   "ink_colours": 4,
+   "reversed": false,
+   "aspect": 6.743,
+   "coverage": 0.4282,
+   "solidity": 0.4843,
+   "stroke": 212.4,
+   "stroke_contrast": 4.74,
+   "components": 11,
+   "counters": 3,
+   "counter_shares": [
+    0.0134,
+    0.0134,
+    0.0126
+   ],
+   "symmetry": {
+    "mirror": 0.328,
+    "flip": 0.404,
+    "turn": 0.207
+   },
+   "compactness": 23.86,
+   "corners": 59,
+   "centre_offset": [
+    0.094,
+    0.074
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/46092392.jpeg",
+   "usable": true,
+   "separation": 0.9899255333427768,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 5.415,
+   "coverage": 0.5471,
+   "solidity": 0.5791,
+   "stroke": 226.4,
+   "stroke_contrast": 2.67,
+   "components": 2,
+   "counters": 2,
+   "counter_shares": [
+    0.0192,
+    0.0192
+   ],
+   "symmetry": {
+    "mirror": 0.425,
+    "flip": 0.352,
+    "turn": 0.393
+   },
+   "compactness": 22.31,
+   "corners": 76,
+   "centre_offset": [
+    0.065,
+    -0.011
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/4739502.png",
+   "usable": true,
+   "separation": 0.9892390788485697,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.004,
+   "coverage": 0.2882,
+   "solidity": 0.3691,
+   "stroke": 52.0,
+   "stroke_contrast": 7.0,
+   "components": 8,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.299,
+    "flip": 0.317,
+    "turn": 0.254
+   },
+   "compactness": 27.11,
+   "corners": 68,
+   "centre_offset": [
+    -0.005,
+    -0.002
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/47826111.jpeg",
+   "usable": true,
+   "separation": 0.9930230743333421,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 1.621,
+   "coverage": 0.2682,
+   "solidity": 0.3607,
+   "stroke": 44.0,
+   "stroke_contrast": 3.17,
+   "components": 5,
+   "counters": 3,
+   "counter_shares": [
+    0.0146,
+    0.0139,
+    0.0138
+   ],
+   "symmetry": {
+    "mirror": 0.48,
+    "flip": 0.1,
+    "turn": 0.108
+   },
+   "compactness": 45.28,
+   "corners": 73,
+   "centre_offset": [
+    0.067,
+    -0.012
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/50696648.jpeg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.73)"
+  },
+  {
+   "file": "refs/arena/logotype-logomark/50696649.jpeg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.11)"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/11674874.png",
+   "usable": true,
+   "separation": 0.9596929617712465,
+   "ink_colours": 4,
+   "reversed": false,
+   "aspect": 1.271,
+   "coverage": 0.1138,
+   "solidity": 0.1439,
+   "stroke": 25.0,
+   "stroke_contrast": 1.8,
+   "components": 10,
+   "counters": 6,
+   "counter_shares": [
+    2.3683,
+    0.1214,
+    0.0218,
+    0.0218,
+    0.0212,
+    0.002
+   ],
+   "symmetry": {
+    "mirror": 0.31,
+    "flip": 0.077,
+    "turn": 0.074
+   },
+   "compactness": 99.79,
+   "corners": 88,
+   "centre_offset": [
+    0.128,
+    0.003
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/11700461.jpg",
+   "usable": true,
+   "separation": 0.9899422936112501,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 4.565,
+   "coverage": 0.2793,
+   "solidity": 0.2961,
+   "stroke": 104.7,
+   "stroke_contrast": 1.65,
+   "components": 5,
+   "counters": 2,
+   "counter_shares": [
+    0.2321,
+    0.0346
+   ],
+   "symmetry": {
+    "mirror": 0.175,
+    "flip": 0.557,
+    "turn": 0.195
+   },
+   "compactness": 42.76,
+   "corners": 50,
+   "centre_offset": [
+    0.004,
+    -0.019
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/14716742.jpg",
+   "usable": true,
+   "separation": 0.990937710309294,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 0.926,
+   "coverage": 0.4697,
+   "solidity": 0.5814,
+   "stroke": 84.1,
+   "stroke_contrast": 3.35,
+   "components": 1,
+   "counters": 7,
+   "counter_shares": [
+    0.0899,
+    0.0886,
+    0.0548,
+    0.0281,
+    0.0272,
+    0.022
+   ],
+   "symmetry": {
+    "mirror": 0.324,
+    "flip": 0.504,
+    "turn": 0.363
+   },
+   "compactness": 18.52,
+   "corners": 218,
+   "centre_offset": [
+    0.024,
+    -0.001
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/16767860.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.66)"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/18536009.jpg",
+   "usable": false,
+   "why": "too many colours (9), likely a photo"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/21635536.jpg",
+   "usable": true,
+   "separation": 0.9961900319810808,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 0.996,
+   "coverage": 0.627,
+   "solidity": 0.7984,
+   "stroke": 183.2,
+   "stroke_contrast": 12.89,
+   "components": 1,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.592,
+    "flip": 0.975,
+    "turn": 0.588
+   },
+   "compactness": 3.71,
+   "corners": 13,
+   "centre_offset": [
+    -0.003,
+    -0.058
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/25706784.jpg",
+   "usable": true,
+   "separation": 0.9996380268906254,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.89,
+   "coverage": 0.2768,
+   "solidity": 0.4933,
+   "stroke": 49.4,
+   "stroke_contrast": 2.38,
+   "components": 3,
+   "counters": 25,
+   "counter_shares": [
+    0.0663,
+    0.0654,
+    0.0352,
+    0.0309,
+    0.0302,
+    0.0285
+   ],
+   "symmetry": {
+    "mirror": 0.63,
+    "flip": 0.665,
+    "turn": 0.75
+   },
+   "compactness": 58.46,
+   "corners": 134,
+   "centre_offset": [
+    -0.003,
+    -0.001
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/29771988.jpg",
+   "usable": false,
+   "why": "too many colours (9), likely a photo"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/31814590.jpg",
+   "usable": true,
+   "separation": 0.9879572173729293,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 8.087,
+   "coverage": 0.3397,
+   "solidity": 0.4686,
+   "stroke": 153.8,
+   "stroke_contrast": 4.25,
+   "components": 11,
+   "counters": 3,
+   "counter_shares": [
+    0.0213,
+    0.0212,
+    0.0097
+   ],
+   "symmetry": {
+    "mirror": 0.35,
+    "flip": 0.109,
+    "turn": 0.062
+   },
+   "compactness": 24.69,
+   "corners": 76,
+   "centre_offset": [
+    0.221,
+    -0.035
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/33529383.jpg",
+   "usable": false,
+   "why": "too many colours (8), likely a photo"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/33883086.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.10)"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/33984622.jpg",
+   "usable": true,
+   "separation": 0.9838171840387895,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 2.231,
+   "coverage": 0.312,
+   "solidity": 0.3564,
+   "stroke": 68.6,
+   "stroke_contrast": 1.85,
+   "components": 3,
+   "counters": 2,
+   "counter_shares": [
+    0.7433,
+    0.7424
+   ],
+   "symmetry": {
+    "mirror": 0.646,
+    "flip": 0.735,
+    "turn": 0.597
+   },
+   "compactness": 39.37,
+   "corners": 33,
+   "centre_offset": [
+    -0.004,
+    -0.0
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/34806728.gif",
+   "usable": false,
+   "why": "ink fills the frame"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/35405735.jpg",
+   "usable": true,
+   "separation": 0.9919301198644399,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 1.865,
+   "coverage": 0.342,
+   "solidity": 0.491,
+   "stroke": 83.9,
+   "stroke_contrast": 4.4,
+   "components": 3,
+   "counters": 3,
+   "counter_shares": [
+    0.5033,
+    0.3032,
+    0.0113
+   ],
+   "symmetry": {
+    "mirror": 0.26,
+    "flip": 0.505,
+    "turn": 0.196
+   },
+   "compactness": 26.41,
+   "corners": 29,
+   "centre_offset": [
+    0.015,
+    -0.093
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/38717793.jpg",
+   "usable": true,
+   "separation": 0.9939843023227525,
+   "ink_colours": 1,
+   "reversed": true,
+   "aspect": 0.839,
+   "coverage": 0.2464,
+   "solidity": 0.3374,
+   "stroke": 77.1,
+   "stroke_contrast": 2.04,
+   "components": 6,
+   "counters": 1,
+   "counter_shares": [
+    0.0111
+   ],
+   "symmetry": {
+    "mirror": 0.092,
+    "flip": 0.179,
+    "turn": 0.142
+   },
+   "compactness": 16.43,
+   "corners": 21,
+   "centre_offset": [
+    -0.007,
+    -0.054
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/40416719.jpg",
+   "usable": true,
+   "separation": 0.9578218820069313,
+   "ink_colours": 3,
+   "reversed": false,
+   "aspect": 0.954,
+   "coverage": 0.4443,
+   "solidity": 0.579,
+   "stroke": 22.5,
+   "stroke_contrast": 6.52,
+   "components": 31,
+   "counters": 22,
+   "counter_shares": [
+    0.0051,
+    0.0046,
+    0.0043,
+    0.0038,
+    0.0036,
+    0.0036
+   ],
+   "symmetry": {
+    "mirror": 0.501,
+    "flip": 0.46,
+    "turn": 0.633
+   },
+   "compactness": 161.08,
+   "corners": 411,
+   "centre_offset": [
+    0.0,
+    0.0
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/41034425.jpg",
+   "usable": true,
+   "separation": 0.992847634661399,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 0.186,
+   "coverage": 0.5476,
+   "solidity": 0.57,
+   "stroke": 36.9,
+   "stroke_contrast": 1.37,
+   "components": 1,
+   "counters": 7,
+   "counter_shares": [
+    0.0617,
+    0.0444,
+    0.0437,
+    0.0253,
+    0.0183,
+    0.018
+   ],
+   "symmetry": {
+    "mirror": 0.842,
+    "flip": 0.457,
+    "turn": 0.449
+   },
+   "compactness": 20.35,
+   "corners": 59,
+   "centre_offset": [
+    0.027,
+    -0.009
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/42795910.jpg",
+   "usable": true,
+   "separation": 0.9868252716718738,
+   "ink_colours": 2,
+   "reversed": false,
+   "aspect": 12.365,
+   "coverage": 0.4815,
+   "solidity": 0.4962,
+   "stroke": 243.2,
+   "stroke_contrast": 2.17,
+   "components": 10,
+   "counters": 2,
+   "counter_shares": [
+    0.0137,
+    0.0104
+   ],
+   "symmetry": {
+    "mirror": 0.432,
+    "flip": 0.437,
+    "turn": 0.293
+   },
+   "compactness": 32.54,
+   "corners": 99,
+   "centre_offset": [
+    0.081,
+    -0.006
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/44653779.jpg",
+   "usable": false,
+   "why": "too many colours (9), likely a photo"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/49650730.jpeg",
+   "usable": false,
+   "why": "too many colours (8), likely a photo"
+  },
+  {
+   "file": "refs/arena/marks-monograms-symbols/5128509.jpg",
+   "usable": false,
+   "why": "too many colours (10), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/14393488.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.76)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/16059558.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.55)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/16441517.jpg",
+   "usable": true,
+   "separation": 0.9920492594667373,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 2.175,
+   "coverage": 0.38,
+   "solidity": 0.4579,
+   "stroke": 144.6,
+   "stroke_contrast": 1.5,
+   "components": 2,
+   "counters": 1,
+   "counter_shares": [
+    0.0467
+   ],
+   "symmetry": {
+    "mirror": 0.367,
+    "flip": 0.318,
+    "turn": 0.279
+   },
+   "compactness": 13.24,
+   "corners": 21,
+   "centre_offset": [
+    0.093,
+    -0.046
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/16927131.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.61)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/17105668.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.68)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/17105670.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.01)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/17139648.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.68)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/17785874.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.03)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/18018172.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.75)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/23434285.jpg",
+   "usable": false,
+   "why": "too many colours (21), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/25296384.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.77)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/26432056.png",
+   "usable": true,
+   "separation": 0.9812496372858109,
+   "ink_colours": 1,
+   "reversed": false,
+   "aspect": 3.353,
+   "coverage": 0.6332,
+   "solidity": 0.6535,
+   "stroke": 172.7,
+   "stroke_contrast": 3.36,
+   "components": 36,
+   "counters": 0,
+   "counter_shares": [],
+   "symmetry": {
+    "mirror": 0.44,
+    "flip": 0.637,
+    "turn": 0.44
+   },
+   "compactness": 44.42,
+   "corners": 133,
+   "centre_offset": [
+    -0.015,
+    0.002
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/26475876.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.35)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/29324147.png",
+   "usable": false,
+   "why": "not flat (separation 0.72)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/29476301.gif",
+   "usable": false,
+   "why": "not flat (separation 0.77)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/31728567.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.59)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/32506751.webp",
+   "usable": false,
+   "why": "not flat (separation 0.73)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/32998698.jpg",
+   "usable": false,
+   "why": "too many colours (13), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/33114385.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.47)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/35729222.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.69)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/35879582.jpg",
+   "usable": false,
+   "why": "too many colours (32), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/36172722.webp",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.65)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/36768322.jpg",
+   "usable": false,
+   "why": "too many colours (79), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/38204708.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.30)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/389293.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.72)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/43082655.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.74)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/43915569.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.20)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/43968881.png",
+   "usable": false,
+   "why": "not flat (separation 0.66)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44005161.jpg",
+   "usable": false,
+   "why": "too many colours (128), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44035454.jpg",
+   "usable": false,
+   "why": "too many colours (25), likely a photo"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44221385.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.58)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44222239.png",
+   "usable": false,
+   "why": "not flat (separation 0.75)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44242146.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.60)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44387220.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.77)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44437395.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.23)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/4887170.jpg",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.10)"
+  },
+  {
+   "file": "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/667072.jpg",
+   "usable": true,
+   "separation": 0.9699198069430324,
+   "ink_colours": 3,
+   "reversed": false,
+   "aspect": 3.792,
+   "coverage": 0.2398,
+   "solidity": 0.3068,
+   "stroke": 55.5,
+   "stroke_contrast": 3.5,
+   "components": 12,
+   "counters": 11,
+   "counter_shares": [
+    0.0623,
+    0.0457,
+    0.0448,
+    0.0271,
+    0.027,
+    0.025
+   ],
+   "symmetry": {
+    "mirror": 0.13,
+    "flip": 0.341,
+    "turn": 0.146
+   },
+   "compactness": 64.84,
+   "corners": 111,
+   "centre_offset": [
+    0.021,
+    -0.109
+   ],
+   "kind": "wordmark"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/11742415.png",
+   "usable": false,
+   "why": "too many colours (26), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31439463.jpg",
+   "usable": false,
+   "why": "too many colours (77), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31670759.png",
+   "usable": false,
+   "why": "not flat (separation 0.71)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31670771.png",
+   "usable": false,
+   "why": "not flat (separation 0.70)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31670841.png",
+   "usable": false,
+   "why": "too many colours (15), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31670854.png",
+   "usable": false,
+   "why": "too many colours (7), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/31990285.jpg",
+   "usable": false,
+   "why": "too many colours (64), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/32311881.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.76)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/32339607.jpg",
+   "usable": false,
+   "why": "too many colours (367), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/32560219.jpg",
+   "usable": false,
+   "why": "not flat (separation 0.68)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/33152909.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.24)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/33765229.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.14)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/33765251.png",
+   "usable": false,
+   "why": "not flat (separation 0.76)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/33765254.png",
+   "usable": false,
+   "why": "not flat (separation 0.47)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34572960.png",
+   "usable": false,
+   "why": "too many colours (116), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34682502.png",
+   "usable": false,
+   "why": "too many colours (43), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34763544.png",
+   "usable": false,
+   "why": "too many colours (52), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34763572.png",
+   "usable": false,
+   "why": "not flat (separation 0.70)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34763613.png",
+   "usable": false,
+   "why": "too many colours (109), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34763661.png",
+   "usable": false,
+   "why": "too many colours (10), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/34763745.png",
+   "usable": false,
+   "why": "too many colours (78), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35186035.png",
+   "usable": false,
+   "why": "too many colours (103), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35257493.png",
+   "usable": true,
+   "separation": 0.9922531871449133,
+   "ink_colours": 5,
+   "reversed": true,
+   "aspect": 1.0,
+   "coverage": 0.8451,
+   "solidity": 0.8832,
+   "stroke": 230.8,
+   "stroke_contrast": 5.2,
+   "components": 2,
+   "counters": 3,
+   "counter_shares": [
+    0.1137,
+    0.0084,
+    0.0083
+   ],
+   "symmetry": {
+    "mirror": 0.905,
+    "flip": 0.833,
+    "turn": 0.812
+   },
+   "compactness": 5.75,
+   "corners": 15,
+   "centre_offset": [
+    -0.004,
+    0.001
+   ],
+   "kind": "mark"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35257514.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.02)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35257521.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.50)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35311005.webp",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.74)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35914527.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.29)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/35914550.png",
+   "usable": false,
+   "why": "too many colours (22), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36008144.png",
+   "usable": false,
+   "why": "too many colours (17), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36008147.png",
+   "usable": false,
+   "why": "too many colours (151), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36008153.png",
+   "usable": false,
+   "why": "too many colours (141), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36265068.png",
+   "usable": false,
+   "why": "too many colours (27), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36265072.png",
+   "usable": false,
+   "why": "too many colours (68), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36265150.png",
+   "usable": false,
+   "why": "too many colours (7), likely a photo"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36265699.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.68)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36354051.png",
+   "usable": false,
+   "why": "ground not plain or mark touches the edge (0.12)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36354056.png",
+   "usable": false,
+   "why": "not flat (separation 0.74)"
+  },
+  {
+   "file": "refs/world-icons/app-icons-fcc82okpnxo/36441484.png",
+   "usable": false,
+   "why": "too many colours (159), likely a photo"
+  }
+ ],
+ "dropped_on_review": [
+  "refs/arena/marks-monograms-symbols/34830197.png",
+  "refs/arena/marks-monograms-symbols/39637073.png",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/1313833.png",
+  "refs/arena/design-logomark-wordmark-symbol/32350091.webp",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/18987285.jpg",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/27509367.png",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/32108362.jpg",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/39313109.png",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/42487177.jpg",
+  "refs/world-ai/why-do-ai-company-logos-look-like-buttholes/44424936.jpg",
+  "refs/world-icons/app-icons-fcc82okpnxo/33152910.png",
+  "refs/world-icons/app-icons-fcc82okpnxo/34572957.png",
+  "refs/arena/gd-logos-marks-symbols/11529223.png",
+  "refs/arena/gd-logos-marks-symbols/38522633.jpg",
+  "refs/arena/logotype-logomark/50528618.webp",
+  "refs/arena/marks-monograms-symbols/31111304.png",
+  "refs/arena/marks-monograms-symbols/33913666.jpg"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ChatModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/zai.glm-4.7-flash"
+    },
+    {
+      "Sid": "MealPhotoFallbackMaverick",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:251528148131:inference-profile/us.meta.llama4-maverick-17b-instruct-v1:0",
+        "arn:aws:bedrock:*::foundation-model/meta.llama4-maverick-17b-instruct-v1:0"
+      ]
+    },
+    {
+      "Sid": "AssistantModelKimi",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:251528148131:inference-profile/us.moonshotai.kimi-k3.1",
+        "arn:aws:bedrock:*::foundation-model/moonshotai.kimi-k3.1"
+      ]
+    },
+    {
+      "Sid": "VoiceModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithBidirectionalStream"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-sonic-v1:0"
+    }
+  ]
+}

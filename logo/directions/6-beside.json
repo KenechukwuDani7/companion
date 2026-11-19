@@ -1,0 +1,39 @@
+{
+ "name": "Companion",
+ "title": "Beside",
+ "idea": "You, and the bubble at your shoulder: an i for Ichaka that is also two figures side by side.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "rect",
+   "x": 9,
+   "y": 16,
+   "w": 16,
+   "h": 28,
+   "r": 8
+  },
+  {
+   "shape": "circle",
+   "cx": 35,
+   "cy": 11,
+   "r": 7
+  }
+ ],
+ "wordmark": {
+  "text": "companion",
+  "font": "Space Grotesk",
+  "weight": 500,
+  "tracking": -20
+ },
+ "lockup": {
+  "mark_scale": 1.5,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#141414",
+  "paper": "#ECECEA",
+  "accent": "#EFD27A",
+  "neutral": "#6B6B6B",
+  "tint": "#F2EDE6"
+ }
+}

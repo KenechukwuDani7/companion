@@ -1,0 +1,44 @@
+{
+ "name": "Companion",
+ "title": "Shadow",
+ "idea": "The assistant's bubble lifted off the page, its shadow following one step behind.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "circle",
+   "cx": 31,
+   "cy": 31,
+   "r": 14
+  },
+  {
+   "op": "cut",
+   "shape": "circle",
+   "cx": 19,
+   "cy": 19,
+   "r": 18
+  },
+  {
+   "shape": "circle",
+   "cx": 19,
+   "cy": 19,
+   "r": 14
+  }
+ ],
+ "wordmark": {
+  "text": "companion",
+  "font": "Bricolage Grotesque",
+  "weight": 600,
+  "tracking": -20
+ },
+ "lockup": {
+  "mark_scale": 1.6,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#141414",
+  "paper": "#F2EDE6",
+  "accent": "#EFD27A",
+  "neutral": "#6B6B6B",
+  "tint": "#F7E3A1"
+ }
+}

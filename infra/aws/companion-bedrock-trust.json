@@ -1,0 +1,20 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CompanionCloudRunOnly",
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "accounts.google.com"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringEquals": {
+                    "accounts.google.com:oaud": "companion-aws",
+                    "accounts.google.com:aud": "102198149681109812348",
+                    "accounts.google.com:sub": "102198149681109812348"
+                }
+            }
+        }
+    ]
+}
