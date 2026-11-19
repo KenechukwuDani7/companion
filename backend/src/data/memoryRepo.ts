@@ -1,7 +1,7 @@
 /** In-memory Repo for tests and local experiments. Same behaviour as FirestoreRepo. */
 import { randomUUID } from "node:crypto";
 import type { Weekday } from "../lib/time.js";
-import type { Category, FinanceSyncState, Transaction } from "../finance/types.js";
+import { LedgerConflictError, type Category, type FinanceSyncState, type Transaction } from "../finance/types.js";
 import type { GmailAccount } from "../finance/gmail.js";
 import type { InboxItem, InboxKind, InboxSyncState, JobberDigest } from "../inbox/types.js";
 import type { Block, Device, Draft, Goal, Meal, Profile, Proposal, ProposalStatus, Repo, RunningTimer, ScheduleItem, Task, TimeLog, Timetable, WeighIn } from "./types.js";
@@ -109,6 +109,16 @@ export class MemoryRepo implements Repo {
     if (done) it.doneAt = new Date().toISOString(); else delete it.doneAt;
     return true;
   }
+  async replaceScheduleSource(uid: string, source: string, items: ScheduleItem[]) {
+    const s = this.u(uid).schedule;
+    const keep = new Set(items.map((i) => i.id));
+    const next = new Map(s);
+    for (const { id, ...it } of items) { const doneAt = s.get(id)?.doneAt; next.set(id, structuredClone({ ...it, ...(doneAt ? { doneAt } : {}) })); }
+    let removed = 0;
+    for (const [id, it] of s) if (it.source === source && !keep.has(id)) { next.delete(id); removed++; }
+    this.u(uid).schedule = next; // swapped in one step
+    return { saved: items.length, removed };
+  }
   async deleteScheduleSource(uid: string, source: string) {
     const s = this.u(uid).schedule; let n = 0;
     for (const [id, it] of s) if (it.source === source) { s.delete(id); n++; }
@@ -141,6 +151,26 @@ export class MemoryRepo implements Repo {
   async listSteps(uid: string, from: string, to: string) {
     return [...this.u(uid).steps].filter(([d]) => d >= from && d <= to).map(([date, steps]) => ({ date, steps })).sort((a, b) => a.date.localeCompare(b.date));
   }
+  private usage = new Map<string, Record<string, { usd: number; calls: number; input_tokens: number; output_tokens: number }>>();
+  private leases = new Map<string, number>();
+  async tryLease(uid: string, key: string, ms: number) {
+    const k = `${uid}:${key}`, until = this.leases.get(k) ?? 0;
+    if (until > Date.now()) return false;
+    this.leases.set(k, Date.now() + ms);
+    return true;
+  }
+  async releaseLease(uid: string, key: string) { this.leases.delete(`${uid}:${key}`); }
+  async addUsage(uid: string, date: string, route: string, _model: string, t: { inputTokens: number; outputTokens: number }, usd: number) {
+    const k = `${uid}:${date}`;
+    const day = this.usage.get(k) ?? {};
+    const r = (day[route] ??= { usd: 0, calls: 0, input_tokens: 0, output_tokens: 0 });
+    r.usd += usd; r.calls++; r.input_tokens += t.inputTokens; r.output_tokens += t.outputTokens;
+    this.usage.set(k, day);
+  }
+  async getUsage(uid: string, date: string) {
+    const by_route = structuredClone(this.usage.get(`${uid}:${date}`) ?? {});
+    return { total_usd: Object.values(by_route).reduce((a, r) => a + r.usd, 0), by_route };
+  }
   async listDevices(uid: string) { return [...this.u(uid).devices.values()].map((d) => structuredClone(d)); }
   async putDevice(uid: string, d: Device) { this.u(uid).devices.set(d.token, structuredClone(d)); }
   async deleteDevice(uid: string, token: string) { this.u(uid).devices.delete(token); }
@@ -157,6 +187,18 @@ export class MemoryRepo implements Repo {
     if (!p || p.status !== "pending") return false;
     Object.assign(p, { status, resolvedAt: new Date().toISOString(), ...(error ? { error } : {}) });
     return true;
+  }
+  async claimProposal(uid: string, id: string, leaseMs: number) {
+    const p = this.u(uid).proposals.get(id);
+    if (!p) return { claimed: false as const, status: "missing" as const };
+    const expired = p.status === "applying" && Date.now() - Date.parse(p.claimedAt ?? "") > leaseMs;
+    if (p.status !== "pending" && !expired) return { claimed: false as const, status: p.status };
+    Object.assign(p, { status: "applying", claimedAt: new Date().toISOString() });
+    return { claimed: true as const };
+  }
+  async finishProposal(uid: string, id: string, status: "applied" | "failed", error?: string) {
+    const p = this.u(uid).proposals.get(id);
+    if (p) Object.assign(p, { status, resolvedAt: new Date().toISOString(), ...(error ? { error } : {}) });
   }
   async markProposalFailed(uid: string, id: string, error: string) {
     const p = this.u(uid).proposals.get(id);
@@ -177,6 +219,15 @@ export class MemoryRepo implements Repo {
   }
   async putTransaction(uid: string, { id, ...t }: Transaction) { this.u(uid).transactions.set(id, structuredClone(t)); }
   async deleteTransaction(uid: string, id: string) { this.u(uid).transactions.delete(id); }
+  async writeTransactions(uid: string, c: { put?: Transaction[]; delete?: string[]; expect?: { id: string; amountKobo: number; direction: "in" | "out" } }) {
+    const m = this.u(uid).transactions;
+    if (c.expect) {
+      const cur = m.get(c.expect.id);
+      if (!cur || cur.amountKobo !== c.expect.amountKobo || cur.direction !== c.expect.direction) throw new LedgerConflictError("that balance change has changed; reload and try again");
+    }
+    for (const id of c.delete ?? []) m.delete(id);
+    for (const { id, ...t } of c.put ?? []) m.set(id, structuredClone(t));
+  }
   async listTransactionsBySource(uid: string, source: Transaction["source"], from: string) {
     return [...this.u(uid).transactions].filter(([, t]) => t.source === source && t.date >= from).map(([id, t]) => ({ id, ...structuredClone(t) }));
   }
@@ -194,6 +245,10 @@ export class MemoryRepo implements Repo {
     return [...this.u(uid).inbox].map(([id, x]) => ({ id, ...structuredClone(x) }))
       .filter((x) => (!opts.since || x.receivedAt >= opts.since) && (!opts.account || x.account === opts.account) && (!opts.kinds || opts.kinds.includes(x.kind)) && (!opts.visibleOnly || x.visible))
       .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt)).slice(0, opts.limit ?? 100);
+  }
+  async updateInboxItem(uid: string, id: string, patch: Partial<Omit<InboxItem, "id">> & { retry?: boolean | undefined }) {
+    const it = this.u(uid).inbox.get(id); if (!it) return;
+    for (const [k, v] of Object.entries(patch)) { if (v === undefined) delete (it as Record<string, unknown>)[k]; else (it as Record<string, unknown>)[k] = structuredClone(v); }
   }
   async markInboxDone(uid: string, id: string, done: boolean) {
     const x = this.u(uid).inbox.get(id); if (!x) return false;

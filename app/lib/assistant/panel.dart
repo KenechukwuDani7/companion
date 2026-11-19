@@ -125,13 +125,17 @@ class _AssistantPanelState extends State<AssistantPanel> {
     final t = _text.text;
     final files = List.of(_pending);
     if (t.trim().isEmpty && files.isEmpty) return;
+    // Only clear the draft once the message is accepted (not while a reply is still coming).
+    if (!_ctrl.send(t, attachments: files)) {
+      setState(() => _attachNote = '${AppConfig.assistantName} is still replying. Your message is kept.');
+      return;
+    }
     _text.clear();
     setState(() {
       _pending.clear();
       _pickerOpen = false;
       _attachNote = null;
     });
-    _ctrl.send(t, attachments: files);
   }
 
   @override
@@ -562,6 +566,22 @@ class _MessageView extends StatelessWidget {
                   : RichReply(msg.text, style: AppText.body.copyWith(color: Palette.text)),
             ),
           for (final p in msg.proposals) _ApplyCard(p: p, onResolve: onResolve),
+          if (msg.failed)
+            Pressable(
+              onTap: () => AssistantController.instance.retry(msg),
+              semanticLabel: 'Retry sending',
+              child: Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.refresh_rounded, size: 16, color: Palette.secondary),
+                    const SizedBox(width: 4),
+                    Text('Not sent · Retry', style: AppText.label),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -576,15 +596,21 @@ class _ApplyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pending = p.status == 'pending';
+    final busy = p.status == 'applying' || p.status == 'dismissing';
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: pending ? Palette.accent : Palette.surface, borderRadius: BorderRadius.circular(Radii.tile)),
+      decoration: BoxDecoration(color: pending || busy ? Palette.accent : Palette.surface, borderRadius: BorderRadius.circular(Radii.tile)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(p.summary, style: AppText.bodyStrong),
           const SizedBox(height: 10),
+          if (pending && p.error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(p.error!, style: AppText.label),
+            ),
           if (pending)
             Row(
               children: [
@@ -595,6 +621,8 @@ class _ApplyCard extends StatelessWidget {
             )
           else
             Text(switch (p.status) {
+              'applying' => 'Saving…',
+              'dismissing' => 'Dismissing…',
               'applied' => 'Applied',
               'dismissed' => 'Dismissed',
               _ => p.error ?? 'Failed',

@@ -3,7 +3,8 @@
  * ("27k from the client and 2k airtime by USSD"). Parts must add up to the balance change; a small
  * remainder (up to ₦50) is filed automatically as interest (in) or fees/rounding (out).
  */
-import { INCOME_CATEGORIES, naira, SPEND_CATEGORIES, type Category, type FinanceRepo, type Transaction } from "./types.js";
+import { INCOME_CATEGORIES, LedgerConflictError, naira, SPEND_CATEGORIES, type Category, type FinanceRepo, type Transaction } from "./types.js";
+export { LedgerConflictError };
 
 export const REMAINDER_MAX_KOBO = 5_000; // ₦50
 
@@ -54,17 +55,21 @@ export async function planExplanation(repo: FinanceRepo, uid: string, gapId: str
   return { gap, parts: out, summary };
 }
 
-/** Replaces any earlier explanation of this balance change. */
+/**
+ * Replaces any earlier explanation of this balance change, all at once: if anything fails, or the balance
+ * change was altered since the plan was made (a sync, another edit), nothing is written.
+ */
 export async function applyExplanation(repo: FinanceRepo, uid: string, plan: ExplainPlan, now: string): Promise<void> {
-  for (const old of await repo.listTransactionsBySource(uid, "opay_balance", "2000-01-01")) {
-    if (old.splitFrom === plan.gap.id) await repo.deleteTransaction(uid, old.id);
-  }
-  for (const [i, p] of plan.parts.entries()) {
-    await repo.putTransaction(uid, {
-      id: `${plan.gap.id}-p${i + 1}`, date: p.date, direction: p.direction, amountKobo: p.amountKobo, counterparty: p.counterparty,
-      category: p.category, categorySource: "user", source: "opay_balance", splitFrom: plan.gap.id, createdAt: now,
-    });
-  }
-  const { category: _c, ...rest } = plan.gap;
-  await repo.putTransaction(uid, { ...rest, split: true, categorySource: "user" });
+  const oldParts = (await repo.listTransactionsBySource(uid, "opay_balance", "2000-01-01")).filter((t) => t.splitFrom === plan.gap.id);
+  const parts: Transaction[] = plan.parts.map((p, i) => ({
+    id: `${plan.gap.id}-p${i + 1}`, date: p.date, direction: p.direction, amountKobo: p.amountKobo, counterparty: p.counterparty,
+    category: p.category, categorySource: "user", source: "opay_balance", splitFrom: plan.gap.id, createdAt: now,
+  }));
+  const { category: _c, excluded: _e, ...rest } = plan.gap;
+  const keep = new Set(parts.map((p) => p.id));
+  await repo.writeTransactions(uid, {
+    expect: { id: plan.gap.id, amountKobo: plan.gap.amountKobo, direction: plan.gap.direction },
+    delete: oldParts.map((p) => p.id).filter((id) => !keep.has(id)),
+    put: [...parts, { ...rest, split: true, categorySource: "user" }],
+  });
 }

@@ -24,6 +24,7 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
+  final _visited = <int>{0};
   final _inboxKey = GlobalKey<InboxScreenState>();
   final _moveKey = GlobalKey<MoveScreenState>();
   final _mealsKey = GlobalKey<MealsScreenState>();
@@ -90,6 +91,7 @@ class _ShellState extends State<Shell> {
     setState(() => _tab = i);
     AssistantController.instance.setPage(_names[i]);
     // Refresh on arrival: Ichaka may have changed things from another page.
+    if (!_visited.contains(i)) return;
     switch (i) {
       case 1:
         _moveKey.currentState?.load();
@@ -104,12 +106,15 @@ class _ShellState extends State<Shell> {
 
   @override
   Widget build(BuildContext context) {
+    // Tabs are built the first time they're opened, then kept (fewer reads on app open).
+    _visited.add(_tab);
+    Widget page(int i, Widget Function() build) => _visited.contains(i) ? build() : const SizedBox.shrink();
     final pages = [
-      TodayScreen(openInbox: () => _go(3)),
-      MoveScreen(key: _moveKey),
-      MealsScreen(key: _mealsKey),
-      InboxScreen(key: _inboxKey),
-      GoalsScreen(key: _goalsKey),
+      page(0, () => TodayScreen(openInbox: () => _go(3))),
+      page(1, () => MoveScreen(key: _moveKey)),
+      page(2, () => MealsScreen(key: _mealsKey)),
+      page(3, () => InboxScreen(key: _inboxKey)),
+      page(4, () => GoalsScreen(key: _goalsKey)),
     ];
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Palette.page),
@@ -126,6 +131,7 @@ class _ShellState extends State<Shell> {
                     child: Pressable(
                       onTap: () => _go(i),
                       semanticLabel: _names[i],
+                      selected: i == _tab,
                       child: Container(
                         height: 52,
                         margin: const EdgeInsets.symmetric(horizontal: 3),

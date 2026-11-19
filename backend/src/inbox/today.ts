@@ -17,7 +17,7 @@ export async function todayCards(repo: InboxRepo, uid: string, timeZone: string,
   const spend = (await repo.getJobberSpend(uid, today, today))[0];
   const digest = await repo.getJobberDigest(uid);
   const since = new Date(now.getTime() - 30 * 86_400_000).toISOString();
-  const open = (await repo.listInbox(uid, { visibleOnly: true, since, limit: 500, kinds: ["hiring_reply", "startup_program", "bent_join_request", "bent_application"] }))
+  const open = (await repo.listInbox(uid, { visibleOnly: true, since, limit: 250, kinds: ["hiring_reply", "startup_program", "bent_join_request", "bent_application"] }))
     .filter((x) => !x.doneAt);
   const n = (k: string, acct?: GmailAccount) => open.filter((x) => x.kind === k && (!acct || x.account === acct)).length;
   return {

@@ -32,8 +32,16 @@ export interface InboxItem {
   summary: string;
   data?: Record<string, unknown>;
   classifiedBy: "rule" | "model" | "default";
+  /** The model call failed or the per-run limit was reached: sort it again on a later sync. */
+  retry?: boolean;
+  /** Read in Gmail or opened from the app. Not the same as done for mail that needs action. */
+  readAt?: string;
   doneAt?: string;
 }
+
+/** Mail that needs the user to do something stays open until it's marked done (or archived in Gmail). */
+export const needsAction = (i: Pick<InboxItem, "notify" | "kind" | "data">) =>
+  i.notify || i.kind === "hiring_reply" || (i.kind === "startup_program" && Boolean(i.data?.actionOrDecision)) || i.kind === "bent_application";
 
 export interface JobberDigest {
   date: string;
@@ -61,6 +69,8 @@ export interface InboxRepo {
   existingInboxIds(uid: string, ids: string[]): Promise<Set<string>>;
   listInbox(uid: string, opts: { account?: GmailAccount; kinds?: InboxKind[]; visibleOnly?: boolean; since?: string; limit?: number }): Promise<InboxItem[]>;
   markInboxDone(uid: string, id: string, done: boolean): Promise<boolean>;
+  /** Updates stored fields of one item (classification retries, read state). */
+  updateInboxItem(uid: string, id: string, patch: Partial<Omit<InboxItem, "id">> & { retry?: boolean | undefined }): Promise<void>;
   getInboxSync(uid: string, account: GmailAccount): Promise<InboxSyncState | null>;
   setInboxSync(uid: string, account: GmailAccount, s: InboxSyncState): Promise<void>;
   /** Latest AI spend per day; later emails on the same day replace earlier ones. */
@@ -68,4 +78,7 @@ export interface InboxRepo {
   getJobberSpend(uid: string, from: string, to: string): Promise<{ date: string; usd: number }[]>;
   setJobberDigest(uid: string, d: JobberDigest): Promise<void>;
   getJobberDigest(uid: string): Promise<JobberDigest | null>;
+  /** Takes a named lease for ms (true) unless someone else holds an unexpired one (false). */
+  tryLease(uid: string, key: string, ms: number): Promise<boolean>;
+  releaseLease(uid: string, key: string): Promise<void>;
 }

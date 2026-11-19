@@ -18,6 +18,9 @@ class _MoneyScreenState extends State<MoneyScreen> {
   String _range = 'today';
   Map<String, dynamic>? _s;
   String? _error;
+  bool _loading = true;
+  int _request = 0; // only the newest range may update the page
+  String? _openCategory; // receipts shown for this spending category or income source
 
   @override
   void initState() {
@@ -40,15 +43,15 @@ class _MoneyScreenState extends State<MoneyScreen> {
       'month' => {'from': iso(DateTime(now.year, now.month, 1)), 'to': iso(now)},
       _ => {'from': 'today'},
     };
+    final mine = ++_request;
+    if (mounted) setState(() => _loading = true);
     try {
       final s = await Api.instance.get('/v1/finance/summary', q) as Map<String, dynamic>;
-      if (mounted)
-        setState(() {
-          _s = s;
-          _error = null;
-        });
+      if (!mounted || mine != _request) return;
+      setState(() => (_s = s, _error = null, _loading = false));
     } catch (e) {
-      if (mounted) setState(() => _error = e is ApiException ? e.message : 'Couldn\'t load.');
+      if (!mounted || mine != _request) return;
+      setState(() => (_error = e is ApiException ? e.message : 'Couldn\'t load.', _loading = false));
     }
   }
 
@@ -59,6 +62,9 @@ class _MoneyScreenState extends State<MoneyScreen> {
     final income = (s?['income_by_source'] as List?) ?? [];
     final untagged = (s?['uncategorized'] as List?) ?? [];
     final excluded = (s?['excluded'] as List?) ?? [];
+    final txs = ((s?['transactions'] as List?) ?? []).cast<Map<String, dynamic>>();
+    final inferred = txs.where((t) => t['source'] == 'opay_balance' && t['category'] == null).length;
+    final synced = s?['opay_last_synced'] as String?;
     return Scaffold(
       body: RefreshIndicator(
         color: Palette.text,
@@ -79,16 +85,29 @@ class _MoneyScreenState extends State<MoneyScreen> {
             _segmented(),
             const SizedBox(height: 16),
             if (_error != null) Text(_error!, style: AppText.label),
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: Palette.accent, borderRadius: BorderRadius.circular(Radii.hero)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _figure('Spent', s?['spent'] ?? '—', big: true),
-                  const SizedBox(height: 16),
-                  _figure('Received', s?['received'] ?? '—', big: false, alignStart: true),
-                ],
+            AnimatedOpacity(
+              // The previous range fades while the new one loads, so old totals aren't read as new.
+              opacity: _loading ? 0.35 : 1,
+              duration: const Duration(milliseconds: 150),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(color: Palette.accent, borderRadius: BorderRadius.circular(Radii.hero)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _figure('Spent', _loading && s == null ? '—' : s?['spent'] ?? '—', big: true),
+                    const SizedBox(height: 16),
+                    _figure('Received', _loading && s == null ? '—' : s?['received'] ?? '—', big: false, alignStart: true),
+                    const SizedBox(height: 12),
+                    Text(
+                      [
+                        synced == null ? 'OPay not synced yet' : 'OPay checked ${_ago(synced)}',
+                        if (inferred > 0) 'includes $inferred unexplained balance change${inferred == 1 ? '' : 's'} (net amounts)',
+                      ].join(' · '),
+                      style: AppText.label.copyWith(color: Palette.text),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: Space.section),
@@ -111,12 +130,28 @@ class _MoneyScreenState extends State<MoneyScreen> {
             Text('Spending', style: AppText.title),
             const SizedBox(height: 4),
             if (spending.isEmpty) Text('Nothing yet.', style: AppText.label),
-            for (final c in spending) _row(_label(c['category']), '${c['count']} payment${c['count'] == 1 ? '' : 's'}', c['total']),
+            for (final c in spending) ...[
+              Pressable(
+                onTap: () => setState(() => _openCategory = _openCategory == 'out:${c['category']}' ? null : 'out:${c['category']}'),
+                semanticLabel: '${_label(c['category'])}, ${c['total']}. Show receipts',
+                child: _row(_label(c['category']), '${c['count']} payment${c['count'] == 1 ? '' : 's'} · tap for receipts', c['total']),
+              ),
+              if (_openCategory == 'out:${c['category']}')
+                ..._receipts(txs.where((t) => t['direction'] == 'out' && (t['category'] ?? 'uncategorized') == c['category'])),
+            ],
             const SizedBox(height: Space.section),
             Text('Income', style: AppText.title),
             const SizedBox(height: 4),
             if (income.isEmpty) Text('Nothing yet.', style: AppText.label),
-            for (final c in income) _row(c['source'], _label(c['category']), c['total']),
+            for (final c in income) ...[
+              Pressable(
+                onTap: () => setState(() => _openCategory = _openCategory == 'in:${c['source']}' ? null : 'in:${c['source']}'),
+                semanticLabel: '${c['source']}, ${c['total']}. Show receipts',
+                child: _row(c['source'], '${_label(c['category'])} · tap for receipts', c['total']),
+              ),
+              if (_openCategory == 'in:${c['source']}')
+                ..._receipts(txs.where((t) => t['direction'] == 'in' && t['counterparty'] == c['source'])),
+            ],
             if (excluded.isNotEmpty) ...[
               const SizedBox(height: Space.section),
               Text('Left out of totals', style: AppText.title),
@@ -128,6 +163,37 @@ class _MoneyScreenState extends State<MoneyScreen> {
         ),
       ),
     );
+  }
+
+  /// The receipts behind one total, indented under it.
+  List<Widget> _receipts(Iterable<Map<String, dynamic>> rows) => [
+    for (final t in rows)
+      Padding(
+        padding: const EdgeInsets.only(left: 16),
+        child: _row(
+          t['source'] == 'opay_balance' ? '${t['counterparty']} (balance change)' : t['counterparty'] as String?,
+          '${t['date']}${t['time'] != null ? ' ${t['time']}' : ''}${t['source'] == 'manual' ? ' · logged by hand' : ''}',
+          '${t['direction'] == 'in' ? '+' : '−'}${t['amount']}',
+        ),
+      ),
+    if (rows.isEmpty)
+      Padding(
+        padding: const EdgeInsets.only(left: 16, bottom: 8),
+        child: Text('Receipts not listed for this range.', style: AppText.label),
+      ),
+  ];
+
+  String _ago(String iso) {
+    final t = DateTime.tryParse(iso);
+    if (t == null) return iso;
+    final m = DateTime.now().difference(t).inMinutes;
+    return m < 1
+        ? 'just now'
+        : m < 60
+        ? '$m min ago'
+        : m < 1440
+        ? '${m ~/ 60} h ago'
+        : '${m ~/ 1440} d ago';
   }
 
   static const _spend = ['food', 'transport', 'data_airtime', 'bills', 'shopping', 'family', 'transfer_to_person', 'other'];

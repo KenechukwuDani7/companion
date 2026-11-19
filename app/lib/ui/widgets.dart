@@ -105,7 +105,8 @@ class PillButton extends StatelessWidget {
         opacity: onTap == null ? 0.4 : 1,
         duration: const Duration(milliseconds: 150),
         child: Container(
-          height: 52,
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: primary ? Palette.text : Palette.surface, borderRadius: BorderRadius.circular(Radii.pill)),
           child: busy
@@ -114,7 +115,14 @@ class PillButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null) ...[Icon(icon, size: 20, color: fg), const SizedBox(width: 8)],
-                    Text(label, style: AppText.bodyStrong.copyWith(color: fg)),
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: AppText.bodyStrong.copyWith(color: fg),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                 ),
         ),

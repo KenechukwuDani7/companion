@@ -76,18 +76,27 @@ export interface BalanceGap {
 }
 
 export function inferBalanceGaps(txs: Pick<Transaction, "id" | "date" | "time" | "amountKobo" | "balanceAfterKobo" | "source">[]): BalanceGap[] {
-  const chain = txs
-    .filter((t) => t.source === "opay_email" && typeof t.balanceAfterKobo === "number")
+  const emails = txs
+    .filter((t) => t.source === "opay_email")
     .sort((a, b) => `${a.date} ${a.time ?? ""} ${a.id}`.localeCompare(`${b.date} ${b.time ?? ""} ${b.id}`));
   const gaps: BalanceGap[] = [];
-  for (let i = 1; i < chain.length; i++) {
-    const prev = chain[i - 1]!;
-    const cur = chain[i]!;
-    const diff = cur.balanceAfterKobo! - (prev.balanceAfterKobo! - cur.amountKobo);
+  let prev: (typeof emails)[number] | undefined;
+  // Receipts with no balance printed still moved money: subtract them between the two balances around them.
+  let knownDebits = 0;
+  for (const cur of emails) {
+    if (typeof cur.balanceAfterKobo !== "number") {
+      if (prev) knownDebits += cur.amountKobo;
+      continue;
+    }
+    if (!prev) { prev = cur; continue; }
+    const diff = cur.balanceAfterKobo - (prev.balanceAfterKobo! - knownDebits - cur.amountKobo);
+    const before = prev;
+    prev = cur;
+    knownDebits = 0;
     if (diff === 0) continue;
     gaps.push({
       id: `gap-${cur.id}`, direction: diff > 0 ? "in" : "out", amountKobo: Math.abs(diff),
-      after: { date: prev.date, ...(prev.time ? { time: prev.time } : {}) }, before: { date: cur.date, ...(cur.time ? { time: cur.time } : {}) },
+      after: { date: before.date, ...(before.time ? { time: before.time } : {}) }, before: { date: cur.date, ...(cur.time ? { time: cur.time } : {}) },
     });
   }
   return gaps;

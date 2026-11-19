@@ -40,6 +40,8 @@ export interface FinanceSyncState {
   lastRunAt: string;
   lastImported: number;
   lastUnparsed: number;
+  /** Last full rebuild of balance changes. */
+  lastReconciledAt?: string;
 }
 
 export interface FinanceRepo {
@@ -53,11 +55,21 @@ export interface FinanceRepo {
   /** Creates or replaces one transaction. */
   putTransaction(uid: string, tx: Transaction): Promise<void>;
   deleteTransaction(uid: string, id: string): Promise<void>;
+  /**
+   * All-or-nothing ledger change. If `expect` is given, the change only happens while that record still has
+   * the expected amount and direction (otherwise LedgerConflictError and nothing is written).
+   */
+  writeTransactions(uid: string, change: { put?: Transaction[]; delete?: string[]; expect?: { id: string; amountKobo: number; direction: "in" | "out" } }): Promise<void>;
   /** All transactions with this source on or after a date. */
   listTransactionsBySource(uid: string, source: Transaction["source"], from: string): Promise<Transaction[]>;
   /** Saved "this name is always X" rules from the user's own tagging. */
   getCategoryMemory(uid: string): Promise<Record<string, Category>>;
   rememberCategory(uid: string, counterpartyKey: string, category: Category): Promise<void>;
+  tryLease(uid: string, key: string, ms: number): Promise<boolean>;
+  releaseLease(uid: string, key: string): Promise<void>;
 }
+
+/** The record changed since the plan was made (a sync or another edit got there first). */
+export class LedgerConflictError extends Error {}
 
 export const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString("en-NG", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;

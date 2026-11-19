@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
 
@@ -7,6 +10,7 @@ class Device {
   Device._();
   static final instance = Device._();
   static const _ch = MethodChannel('companion/device');
+  static const _sentKey = 'steps.sent';
 
   /// Called with "talk" when the bubble over other apps is tapped.
   void Function(String action)? onLaunchAction;
@@ -45,15 +49,29 @@ class Device {
     final raw = await _call<String>('stepSamples') ?? '';
     final days = stepsPerDay(raw);
     if (days.isNotEmpty) {
-      final recent = days.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+      // Only days whose count changed since the last successful upload; failed ones are retried next time.
+      final prefs = await SharedPreferences.getInstance();
+      final sent = <String, int>{};
       try {
-        await Api.instance.post('/v1/steps', {
-          'days': [
-            for (final e in recent.skip(recent.length > 35 ? recent.length - 35 : 0)) {'date': e.key, 'steps': e.value},
-          ],
-        });
-      } catch (_) {
-        /* uploaded next time */
+        (jsonDecode(prefs.getString(_sentKey) ?? '{}') as Map<String, dynamic>).forEach((k, v) => sent[k] = (v as num).toInt());
+      } catch (_) {}
+      final recent = days.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+      final changed = recent.skip(recent.length > 35 ? recent.length - 35 : 0).where((e) => sent[e.key] != e.value).toList();
+      if (changed.isNotEmpty) {
+        try {
+          await Api.instance.post('/v1/steps', {
+            'days': [
+              for (final e in changed) {'date': e.key, 'steps': e.value},
+            ],
+          });
+          for (final e in changed) {
+            sent[e.key] = e.value;
+          }
+          final newest = sent.keys.toList()..sort((a, b) => b.compareTo(a));
+          await prefs.setString(_sentKey, jsonEncode({for (final k in newest.take(40)) k: sent[k]}));
+        } catch (_) {
+          /* uploaded next time */
+        }
       }
     }
     return days;

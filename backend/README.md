@@ -1,7 +1,7 @@
 # Companion backend
 
 TypeScript on Node 22, deployed to Cloud Run (`ichaka-companion`, us-east4). AI runs on AWS Bedrock in us-east-1:
-GLM 4.7 Flash for typed chat, Nova 2 Sonic for voice. Data lives in Firestore.
+Kimi K3.1 for typed chat, voice thinking and inbox sorting; Nova 2 Sonic for listening and speaking; Gemma 4 (NVIDIA) with a Llama 4 Maverick fallback for meal photos. Data lives in Firestore.
 
 ## Layout
 

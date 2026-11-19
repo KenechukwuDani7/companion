@@ -8,4 +8,7 @@ class AppConfig {
 
   static const assistantName = 'Ichaka';
   static const ownerName = 'Ikenna';
+
+  /// The only Firebase account the server accepts (OWNER_UID on Cloud Run).
+  static const ownerUid = 'HLqSa1rOJrO8cthNE0Pg7ldqsji1';
 }

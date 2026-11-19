@@ -10,6 +10,7 @@ import type { Proposal } from "../data/types.js";
 import { todayIn } from "../lib/time.js";
 import type { ToolContext } from "../tools/registry.js";
 import type { SonicTool } from "./sonic.js";
+import { DailyLimitError, type Meter } from "../lib/usage.js";
 import { speakText } from "./speakable.js";
 
 export const THINK_TOOL: SonicTool = {
@@ -80,16 +81,25 @@ export interface ThinkDeps {
   page?: string;
   onProposal: (p: Proposal) => void;
   log: (msg: string, extra?: Record<string, unknown>) => void;
+  meter?: Meter;
 }
 
 export async function runThink(input: unknown, d: ThinkDeps): Promise<unknown> {
   const request = typeof (input as { request?: unknown })?.request === "string" ? (input as { request: string }).request.trim() : "";
   if (!request) return { error: "request is required" };
+  try {
+    await d.meter?.check();
+  } catch (err) {
+    if (err instanceof DailyLimitError) return { answer: err.message, apply_cards_on_screen: 0 };
+    throw err;
+  }
   const t0 = Date.now();
   const r = await chat({
     client: d.client, modelId: d.modelId, mode: "voice", page: d.page, onProposal: d.onProposal,
     history: d.history.forRequest(request.slice(0, 2000)), ctx: d.ctx,
   });
-  d.log("voice think", { request: request.slice(0, 200), ms: Date.now() - t0, steps: r.steps, tools: r.toolCalls.map((t) => t.name), cards: r.proposals.length, ...r.usage });
+  await d.meter?.record("voice_think", d.modelId, r.usage);
+  // The request itself isn't logged (it's what the user said).
+  d.log("voice think", { chars: request.length, ms: Date.now() - t0, steps: r.steps, tools: r.toolCalls.map((t) => t.name), cards: r.proposals.length, ...r.usage });
   return { answer: speakText(r.reply), apply_cards_on_screen: r.proposals.length };
 }

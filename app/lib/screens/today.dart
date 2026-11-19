@@ -12,6 +12,8 @@ import 'content.dart';
 import 'end_of_day.dart';
 import 'jobber.dart';
 import '../data/device.dart';
+import '../data/sync_status.dart';
+import '../data/notifications.dart';
 import '../ui/widgets.dart';
 import '../data/mail.dart';
 
@@ -32,28 +34,48 @@ class _TodayScreenState extends State<TodayScreen> {
   @override
   void initState() {
     super.initState();
+    SyncStatus.instance.addListener(_onSync);
     _load();
-    // Pull new mail and OPay in the background, then refresh.
-    Api.instance.post('/v1/sync').then((_) => _load()).catchError((_) {});
+    // Pull new mail and OPay in the background; the cards reload when it finishes.
+    SyncStatus.instance.run();
   }
 
+  @override
+  void dispose() {
+    SyncStatus.instance.removeListener(_onSync);
+    super.dispose();
+  }
+
+  void _onSync() {
+    if (!mounted) return;
+    setState(() {});
+    if (!SyncStatus.instance.running) _load();
+  }
+
+  /// Each card on its own: one failing source doesn't hide the others.
   Future<void> _load() async {
-    try {
-      final results = await Future.wait([
-        Api.instance.get('/v1/today/cards'),
-        Api.instance.get('/v1/finance/summary'),
-        Api.instance.get('/v1/inbox', {'kind': 'hiring_reply,startup_program'}),
-      ]);
-      if (!mounted) return;
-      setState(() {
-        _cards = results[0] as Map<String, dynamic>;
-        _money = results[1] as Map<String, dynamic>;
-        _act = ((results[2] as Map)['items'] as List).where((i) => i['notify'] == true).take(5).toList();
-        _error = null;
-      });
-    } catch (e) {
-      if (mounted) setState(() => _error = e is ApiException ? e.message : 'Couldn\'t load. Pull to retry.');
+    final failed = <String>[];
+    Future<T?> one<T>(String name, Future<T> f) async {
+      try {
+        return await f;
+      } catch (_) {
+        failed.add(name);
+        return null;
+      }
     }
+
+    final results = await Future.wait([
+      one('cards', Api.instance.get('/v1/today/cards')),
+      one('money', Api.instance.get('/v1/finance/summary')),
+      one('mail', Api.instance.get('/v1/inbox', {'kind': 'hiring_reply,startup_program'})),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      if (results[0] != null) _cards = results[0] as Map<String, dynamic>;
+      if (results[1] != null) _money = results[1] as Map<String, dynamic>;
+      if (results[2] != null) _act = ((results[2] as Map)['items'] as List).where((i) => i['notify'] == true).take(5).toList();
+      _error = failed.isEmpty ? null : 'Couldn\'t load ${failed.join(', ')}. Pull to retry.';
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLoad = false);
   }
 
@@ -82,7 +104,10 @@ class _TodayScreenState extends State<TodayScreen> {
 
     return RefreshIndicator(
       color: Palette.text,
-      onRefresh: _load,
+      onRefresh: () async {
+        await SyncStatus.instance.run();
+        await _load();
+      },
       child: ListView(
         padding: EdgeInsets.fromLTRB(Space.page, MediaQuery.of(context).padding.top + 12, Space.page, 140),
         children: [
@@ -114,6 +139,25 @@ class _TodayScreenState extends State<TodayScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(_error!, style: AppText.label),
+            ),
+          if (SyncStatus.instance.problems.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SurfaceCard(
+                onTap: SyncStatus.instance.running ? null : SyncStatus.instance.run,
+                child: Row(
+                  children: [
+                    const Icon(Icons.sync_problem_rounded, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '${SyncStatus.instance.problems.join('\n')}\nNumbers may be out of date. Tap to retry.',
+                        style: AppText.label.copyWith(color: Palette.text),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           r(_moneyCard()),
           const SizedBox(height: Space.gap),
@@ -159,6 +203,22 @@ class _TodayScreenState extends State<TodayScreen> {
           ],
           const SizedBox(height: Space.section),
           r(const _BubbleSwitch()),
+          // Only shown when this phone couldn't register for email alerts.
+          ValueListenableBuilder<bool?>(
+            valueListenable: Notifications.instance.pushRegistered,
+            builder: (context, ok, _) => ok == false
+                ? Padding(
+                    padding: const EdgeInsets.only(top: Space.gap),
+                    child: SurfaceCard(
+                      onTap: Notifications.instance.retryPush,
+                      child: Text(
+                        'Email alerts aren\'t on: ${Notifications.instance.pushProblem ?? 'registration failed'} Tap to retry.',
+                        style: AppText.label.copyWith(color: Palette.text),
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );
@@ -338,6 +398,7 @@ class _TodayScreenState extends State<TodayScreen> {
         setState(() => s['doneAt'] = done ? null : 'now'); // optimistic
         try {
           await Api.instance.post('/v1/schedule/${s['id']}/done', {'done': !done});
+          Notifications.instance.scheduleTimetable();
         } catch (_) {
           if (mounted) setState(() => s['doneAt'] = done ? 'now' : null);
         }
@@ -371,11 +432,9 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
+  // Needs-you mail stays here until it's marked done in the Inbox (or archived in Gmail).
   Widget _actRow(Map<String, dynamic> it) => Pressable(
-    onTap: () async {
-      setState(() => _act.remove(it));
-      await openEmail(it);
-    },
+    onTap: () => openEmail(it),
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(

@@ -12,6 +12,7 @@
  *   devices/{token tail}         Device: phones registered for push notifications
  *   drafts/{autoId}              Draft (without id): X post drafts in the content calendar
  *   steps/{YYYY-MM-DD}           { steps }: from the phone's step counter
+ *   usage/{YYYY-MM-DD}           AI spend estimate by route and model (lib/usage.ts)
  *   proposals/{autoId}           Proposal (without id)
  *   transactions/{reference}     Transaction (without id)
  *   meta/financeSync             FinanceSyncState
@@ -23,7 +24,7 @@
  */
 import { FieldPath, FieldValue, type Firestore } from "firebase-admin/firestore";
 import { WEEKDAYS, type Weekday } from "../lib/time.js";
-import type { Category, FinanceSyncState, Transaction } from "../finance/types.js";
+import { LedgerConflictError, type Category, type FinanceSyncState, type Transaction } from "../finance/types.js";
 import type { GmailAccount } from "../finance/gmail.js";
 import type { InboxItem, InboxKind, InboxSyncState, JobberDigest } from "../inbox/types.js";
 import type { Block, Device, Draft, Goal, Meal, Profile, Proposal, ProposalStatus, Repo, RunningTimer, ScheduleItem, Task, TimeLog, Timetable, WeighIn } from "./types.js";
@@ -148,6 +149,27 @@ export class FirestoreRepo implements Repo {
     return true;
   }
 
+  async replaceScheduleSource(uid: string, source: string, items: ScheduleItem[]): Promise<{ saved: number; removed: number }> {
+    const col = this.user(uid).collection("schedule");
+    const old = await col.where("source", "==", source).get();
+    const done = new Map(old.docs.filter((d) => d.get("doneAt")).map((d) => [d.id, d.get("doneAt") as string]));
+    const keep = new Set(items.map((i) => i.id));
+    const stale = old.docs.filter((d) => !keep.has(d.id));
+    const write = (b: FirebaseFirestore.WriteBatch, chunk: ScheduleItem[]) => {
+      for (const { id, ...it } of chunk) b.set(col.doc(id), { ...it, ...(done.has(id) ? { doneAt: done.get(id) } : {}) });
+    };
+    if (items.length + stale.length <= 450) {
+      const b = this.db.batch();
+      write(b, items);
+      for (const d of stale) b.delete(d.ref);
+      await b.commit();
+    } else {
+      for (let i = 0; i < items.length; i += 400) { const b = this.db.batch(); write(b, items.slice(i, i + 400)); await b.commit(); }
+      for (let i = 0; i < stale.length; i += 400) { const b = this.db.batch(); for (const d of stale.slice(i, i + 400)) b.delete(d.ref); await b.commit(); }
+    }
+    return { saved: items.length, removed: stale.length };
+  }
+
   async deleteScheduleSource(uid: string, source: string): Promise<number> {
     const q = await this.user(uid).collection("schedule").where("source", "==", source).get();
     const batch = this.db.batch();
@@ -218,6 +240,34 @@ export class FirestoreRepo implements Repo {
     return q.docs.map((d) => ({ date: d.id, steps: Number(d.get("steps") ?? 0) })).sort((a, b) => a.date.localeCompare(b.date));
   }
 
+  async tryLease(uid: string, key: string, ms: number): Promise<boolean> {
+    const ref = this.user(uid).collection("meta").doc(`lease_${key}`);
+    return this.db.runTransaction(async (tx) => {
+      const until = Number((await tx.get(ref)).get("until") ?? 0);
+      if (until > Date.now()) return false;
+      tx.set(ref, { until: Date.now() + ms });
+      return true;
+    });
+  }
+
+  async releaseLease(uid: string, key: string): Promise<void> {
+    await this.user(uid).collection("meta").doc(`lease_${key}`).delete();
+  }
+
+  async addUsage(uid: string, date: string, route: string, model: string, t: { inputTokens: number; outputTokens: number }, usd: number): Promise<void> {
+    const inc = FieldValue.increment;
+    await this.user(uid).collection("usage").doc(date).set({
+      total_usd: inc(usd),
+      by_route: { [route]: { usd: inc(usd), calls: inc(1), input_tokens: inc(t.inputTokens), output_tokens: inc(t.outputTokens) } },
+      by_model: { [model.replace(/[.:]/g, "_")]: { usd: inc(usd), calls: inc(1) } },
+    }, { merge: true });
+  }
+
+  async getUsage(uid: string, date: string) {
+    const d = (await this.user(uid).collection("usage").doc(date).get()).data() ?? {};
+    return { total_usd: Number(d.total_usd ?? 0), by_route: (d.by_route ?? {}) as Record<string, { usd: number; calls: number; input_tokens: number; output_tokens: number }> };
+  }
+
   async listDevices(uid: string): Promise<Device[]> {
     return (await this.user(uid).collection("devices").get()).docs.map((d) => d.data() as Device);
   }
@@ -260,6 +310,23 @@ export class FirestoreRepo implements Repo {
     });
   }
 
+  async claimProposal(uid: string, id: string, leaseMs: number): Promise<{ claimed: true } | { claimed: false; status: ProposalStatus | "missing" }> {
+    const ref = this.user(uid).collection("proposals").doc(id);
+    return this.db.runTransaction(async (tx) => {
+      const s = await tx.get(ref);
+      if (!s.exists) return { claimed: false as const, status: "missing" as const };
+      const d = s.data() as Proposal;
+      const expired = d.status === "applying" && Date.now() - Date.parse(d.claimedAt ?? "") > leaseMs;
+      if (d.status !== "pending" && !expired) return { claimed: false as const, status: d.status };
+      tx.update(ref, { status: "applying", claimedAt: new Date().toISOString() });
+      return { claimed: true as const };
+    });
+  }
+
+  async finishProposal(uid: string, id: string, status: "applied" | "failed", error?: string): Promise<void> {
+    await this.user(uid).collection("proposals").doc(id).update({ status, resolvedAt: new Date().toISOString(), ...(error ? { error } : {}) });
+  }
+
   async markProposalFailed(uid: string, id: string, error: string): Promise<void> {
     await this.user(uid).collection("proposals").doc(id).update({ status: "failed", error, resolvedAt: new Date().toISOString() });
   }
@@ -297,6 +364,20 @@ export class FirestoreRepo implements Repo {
 
   async deleteTransaction(uid: string, id: string): Promise<void> {
     await this.user(uid).collection("transactions").doc(id).delete();
+  }
+
+  async writeTransactions(uid: string, c: { put?: Transaction[]; delete?: string[]; expect?: { id: string; amountKobo: number; direction: "in" | "out" } }): Promise<void> {
+    const col = this.user(uid).collection("transactions");
+    if ((c.put?.length ?? 0) + (c.delete?.length ?? 0) > 450) throw new Error("ledger change too large for one transaction");
+    await this.db.runTransaction(async (tx) => {
+      if (c.expect) {
+        const s = await tx.get(col.doc(c.expect.id));
+        const d = s.data() as Transaction | undefined;
+        if (!d || d.amountKobo !== c.expect.amountKobo || d.direction !== c.expect.direction) throw new LedgerConflictError("that balance change has changed; reload and try again");
+      }
+      for (const id of c.delete ?? []) tx.delete(col.doc(id));
+      for (const { id, ...t } of c.put ?? []) tx.set(col.doc(id), t);
+    });
   }
 
   async listTransactionsBySource(uid: string, source: Transaction["source"], from: string): Promise<Transaction[]> {
@@ -351,11 +432,18 @@ export class FirestoreRepo implements Repo {
   async listInbox(uid: string, opts: { account?: GmailAccount; kinds?: InboxKind[]; visibleOnly?: boolean; since?: string; limit?: number }): Promise<InboxItem[]> {
     let q: FirebaseFirestore.Query = this.user(uid).collection("inbox");
     if (opts.since) q = q.where("receivedAt", ">=", opts.since);
-    const r = await q.orderBy("receivedAt", "desc").limit(Math.min(opts.limit ?? 100, 500) * 4).get();
+    // Filters below run in memory, so read extra rows only when there's something to filter.
+    const filtering = Boolean(opts.account || opts.kinds || opts.visibleOnly);
+    const r = await q.orderBy("receivedAt", "desc").limit(Math.min(opts.limit ?? 100, 500) * (filtering ? 3 : 1)).get();
     return r.docs
       .map((d) => ({ id: d.id, ...(d.data() as Omit<InboxItem, "id">) }))
       .filter((x) => (!opts.account || x.account === opts.account) && (!opts.kinds || opts.kinds.includes(x.kind)) && (!opts.visibleOnly || x.visible))
       .slice(0, opts.limit ?? 100);
+  }
+
+  async updateInboxItem(uid: string, id: string, patch: Partial<Omit<InboxItem, "id">> & { retry?: boolean | undefined }): Promise<void> {
+    const data = Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, v === undefined ? FieldValue.delete() : v]));
+    await this.user(uid).collection("inbox").doc(id).update(data);
   }
 
   async markInboxDone(uid: string, id: string, done: boolean): Promise<boolean> {

@@ -1,6 +1,7 @@
 import type { Weekday } from "../lib/time.js";
 import type { FinanceRepo } from "../finance/types.js";
 import type { InboxRepo } from "../inbox/types.js";
+import type { UsageRepo } from "../lib/usage.js";
 
 export interface Profile {
   name?: string;
@@ -105,7 +106,8 @@ export interface ScheduleItem {
   doneAt?: string;
 }
 
-export type ProposalStatus = "pending" | "applied" | "dismissed" | "failed";
+/** "applying" = claimed by an Apply that is writing the change; it becomes applied or failed. */
+export type ProposalStatus = "pending" | "applying" | "applied" | "dismissed" | "failed";
 
 export interface Proposal {
   id: string;
@@ -117,11 +119,13 @@ export interface Proposal {
   source: "chat" | "voice";
   createdAt: string; // ISO timestamp
   resolvedAt?: string;
+  /** When an Apply claimed it (status applying). */
+  claimedAt?: string;
   error?: string;
 }
 
 /** Storage boundary. Firestore in production, in-memory in tests. All data is per user. */
-export interface Repo extends FinanceRepo, InboxRepo {
+export interface Repo extends FinanceRepo, InboxRepo, UsageRepo {
   getProfile(uid: string): Promise<Profile | null>;
   listGoals(uid: string): Promise<Goal[]>;
   updateGoal(uid: string, goalId: string, patch: Partial<Omit<Goal, "id">>): Promise<void>;
@@ -148,6 +152,11 @@ export interface Repo extends FinanceRepo, InboxRepo {
   putScheduleItems(uid: string, items: ScheduleItem[]): Promise<void>;
   setScheduleDone(uid: string, id: string, done: boolean): Promise<boolean>;
   deleteScheduleSource(uid: string, source: string): Promise<number>;
+  /**
+   * Replaces everything from one source with `items`, keeping doneAt for matching ids. Never leaves the
+   * source empty on failure: in one atomic batch when small, else new items are written before old ones go.
+   */
+  replaceScheduleSource(uid: string, source: string, items: ScheduleItem[]): Promise<{ saved: number; removed: number }>;
   listTasks(uid: string, from: string, to: string): Promise<Task[]>;
   addTask(uid: string, t: Omit<Task, "id">): Promise<string>;
   setTaskDone(uid: string, id: string, done: boolean): Promise<boolean>;
@@ -167,6 +176,13 @@ export interface Repo extends FinanceRepo, InboxRepo {
   listProposals(uid: string, status?: ProposalStatus): Promise<Proposal[]>;
   /** Moves a proposal out of "pending". Returns false if it was no longer pending. */
   resolveProposal(uid: string, id: string, status: Exclude<ProposalStatus, "pending">, error?: string): Promise<boolean>;
+  /**
+   * Claims a pending proposal for Apply (status "applying"). An "applying" claim older than leaseMs
+   * (a crashed or timed-out Apply) can be claimed again. Returns the status it found if it can't claim.
+   */
+  claimProposal(uid: string, id: string, leaseMs: number): Promise<{ claimed: true } | { claimed: false; status: ProposalStatus | "missing" }>;
+  /** Ends an Apply: "applied" or "failed". */
+  finishProposal(uid: string, id: string, status: "applied" | "failed", error?: string): Promise<void>;
   /** Marks an already-claimed proposal as failed (the change could not be applied). */
   markProposalFailed(uid: string, id: string, error: string): Promise<void>;
 }

@@ -776,9 +776,12 @@ export async function runTool(name: string, rawArgs: unknown, ctx: ToolContext):
 
 export type ApplyResult =
   | { ok: true; proposal: Proposal }
-  | { ok: false; status: 404 | 409 | 422; error: string };
+  | { ok: false; status: 404 | 409 | 422; error: string; current?: string };
 
 /** Applies a pending proposal (user tapped Apply). Safe against double taps. */
+/** An Apply that hasn't finished in 2 minutes is treated as crashed and can be retried. */
+const APPLY_LEASE_MS = 120_000;
+
 export async function applyProposal(id: string, ctx: Omit<ToolContext, "source">): Promise<ApplyResult> {
   const p = await ctx.repo.getProposal(ctx.uid, id);
   if (!p) return { ok: false, status: 404, error: "proposal not found" };
@@ -786,16 +789,19 @@ export async function applyProposal(id: string, ctx: Omit<ToolContext, "source">
   if (!write) return { ok: false, status: 422, error: `unknown tool ${p.tool}` };
   const args = write.input.safeParse(p.args);
   if (!args.success) return { ok: false, status: 422, error: zodMessage(args.error) };
-  if (!(await ctx.repo.resolveProposal(ctx.uid, id, "applied"))) {
-    return { ok: false, status: 409, error: `proposal is already ${p.status}` };
+  // Claim first, write the change, then mark it applied: the card only says Applied once the change is saved.
+  const claim = await ctx.repo.claimProposal(ctx.uid, id, APPLY_LEASE_MS);
+  if (!claim.claimed) {
+    return { ok: false, status: 409, error: claim.status === "applying" ? "still applying; try again in a moment" : `proposal is already ${claim.status}`, current: claim.status };
   }
   try {
     await write.apply(args.data, { ...ctx, source: p.source });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    await ctx.repo.markProposalFailed(ctx.uid, id, msg);
-    return { ok: false, status: 422, error: msg };
+    await ctx.repo.finishProposal(ctx.uid, id, "failed", msg);
+    return { ok: false, status: 422, error: msg, current: "failed" };
   }
+  await ctx.repo.finishProposal(ctx.uid, id, "applied");
   return { ok: true, proposal: { ...p, status: "applied" } };
 }
 

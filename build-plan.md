@@ -27,7 +27,7 @@ Items marked **(proposed)** were suggested and not objected to, so confirm them.
 - Weight: weekly weigh-in with a target.
 - **Target is set by pace or by date, not both.** The app works out the other one.
 - **BMI** = weight in kg ÷ (height in m)². Calculated each time, never stored. Shown on Weight and Weekly weigh-in, including the BMI at the target weight. Warn if the target is below BMI 18.5. BMI is not used in the calorie maths.
-- Daily calorie target uses Mifflin-St Jeor (weight, height, age, sex), times an activity factor, minus the daily deficit for the pace. It uses the **average of the last 3 weigh-ins**, not one reading. Safety floor 1,500 kcal **(proposed)**. Step calories are not added on top of the activity factor.
+- Daily calorie target uses Mifflin-St Jeor (weight, height, age, sex), times an activity factor, minus the daily deficit for the pace. It uses the **latest weigh-in** (decided 2026-11-19: the owner said averaging the last 3 changes nothing in practice). Safety floor 1,500 kcal **(proposed)**. Step calories are not added on top of the activity factor.
 - **Meals: the vision model names the items and estimates grams. Plain code works out calories from a food table.** Model calorie guesses varied up to 2x for the same plate, so they are not used directly. Every estimate is editable.
 - Screen time via Android usage access **(proposed)**.
 

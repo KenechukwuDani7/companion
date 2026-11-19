@@ -71,6 +71,9 @@ class ChatMessage {
   final bool spoken;
   final List<Attachment> attachments;
 
+  /// Typed message whose request failed; the panel offers Retry.
+  bool failed = false;
+
   /// Saved without file contents (just names), so history stays small.
   Map<String, dynamic> toJson() => {
     'role': role,
@@ -217,18 +220,36 @@ class AssistantController extends ChangeNotifier {
 
   // ---------------- typed chat ----------------
 
-  Future<void> send(String text, {List<Attachment> attachments = const []}) async {
+  /// Whether a new message can be sent right now (not while a reply is still coming).
+  bool get canSend => !thinking;
+
+  /// Sends a typed message. Returns false if it wasn't accepted (a reply is still coming), so the composer
+  /// keeps the draft. If the request then fails, the message is marked failed and can be retried.
+  bool send(String text, {List<Attachment> attachments = const []}) {
     final t = text.trim();
-    if ((t.isEmpty && attachments.isEmpty) || thinking) return;
+    if ((t.isEmpty && attachments.isEmpty) || thinking) return false;
     // Voice can't see files, so a message with attachments always goes through typed chat.
     if (voice != VoiceState.idle && attachments.isEmpty) {
       _sendVoiceText(t);
       messages.add(ChatMessage('user', t));
       notifyListeners();
-      return;
+      return true;
     }
     final mine = ChatMessage('user', t, attachments: List.unmodifiable(attachments));
     messages.add(mine);
+    _request(mine);
+    return true;
+  }
+
+  /// Sends a failed message again, with its photos and PDFs.
+  void retry(ChatMessage m) {
+    if (thinking || !m.failed) return;
+    m.failed = false;
+    _request(m);
+  }
+
+  Future<void> _request(ChatMessage mine) async {
+    final attachments = mine.attachments;
     thinking = true;
     error = null;
     notifyListeners();
@@ -245,6 +266,7 @@ class AssistantController extends ChangeNotifier {
       final proposals = (r['proposals'] as List? ?? []).map((p) => Proposal.fromJson(p as Map<String, dynamic>)).toList();
       messages.add(ChatMessage('assistant', r['reply'] as String? ?? '', proposals: proposals));
     } catch (e) {
+      mine.failed = true;
       error = e is ApiException ? e.message : 'Couldn\'t reach ${AppConfig.assistantName}. Check your connection.';
     } finally {
       thinking = false;
@@ -252,17 +274,31 @@ class AssistantController extends ChangeNotifier {
     }
   }
 
+  /// Apply or Dismiss. The card says Applied only once the server confirms the change is saved; on a
+  /// conflict it takes the server's status, and on a network failure it goes back to pending for a retry.
   Future<void> resolve(Proposal p, bool apply) async {
     if (p.status != 'pending') return;
-    final before = p.status;
-    p.status = apply ? 'applied' : 'dismissed'; // optimistic
+    p.status = apply ? 'applying' : 'dismissing';
+    p.error = null;
     notifyListeners();
     try {
       await Api.instance.post('/v1/proposals/${p.id}/${apply ? 'apply' : 'dismiss'}');
+      p.status = apply ? 'applied' : 'dismissed';
     } catch (e) {
-      p.status = e is ApiException && e.status == 409 ? p.status : before;
-      p.error = e is ApiException ? e.message : 'Failed. Try again.';
-      if (!(e is ApiException && e.status == 409)) p.status = 'failed';
+      final String? server = e is ApiException ? (e.body?['status'] as String?) : null;
+      if (server == 'applying') {
+        p.status = 'pending';
+        p.error = 'Still saving. Tap Apply again in a moment.';
+      } else if (server != null) {
+        p.status = server;
+        if (server == 'failed') p.error = e is ApiException ? e.message : null;
+      } else if (e is ApiException && e.status == 422) {
+        p.status = 'failed';
+        p.error = e.message;
+      } else {
+        p.status = 'pending';
+        p.error = 'Couldn\'t reach the server. Try again.';
+      }
     }
     notifyListeners();
   }

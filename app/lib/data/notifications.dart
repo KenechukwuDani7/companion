@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -14,6 +15,12 @@ class Notifications {
 
   final _local = FlutterLocalNotificationsPlugin();
   bool _ready = false;
+  Future<void>? _initing;
+
+  /// null = still trying, true = this phone gets email alerts, false = registration failed (see [pushProblem]).
+  final pushRegistered = ValueNotifier<bool?>(null);
+  String? pushProblem;
+  bool _listening = false;
 
   /// "end_of_day" | "weigh_in" | "schedule" | "inbox"
   void Function(String open)? onOpen;
@@ -33,9 +40,13 @@ class Notifications {
     importance: Importance.high,
   );
 
+  /// Safe to call again after a failure; concurrent calls share one attempt.
   Future<void> init() async {
     if (_ready) return;
-    _ready = true;
+    await (_initing ??= _init().whenComplete(() => _initing = null));
+  }
+
+  Future<void> _init() async {
     tzdata.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('Africa/Lagos'));
     await _local.initialize(
@@ -49,7 +60,8 @@ class Notifications {
     final launch = await _local.getNotificationAppLaunchDetails();
     if (launch?.didNotificationLaunchApp == true) onOpen?.call(launch!.notificationResponse?.payload ?? 'inbox');
     await _scheduleFixed();
-    await _initPush();
+    _ready = true; // reminders are set; push is retried separately
+    _initPush();
   }
 
   tz.TZDateTime _next(int hour, int minute, {int? weekday}) {
@@ -85,6 +97,12 @@ class Notifications {
   }
 
   /// DevCareer items for the next two weeks, each 30 minutes before. Re-run on every app open.
+  /// Retry email-alert registration (from the warning on Today).
+  Future<void> retryPush() async {
+    pushRegistered.value = null;
+    await _initPush();
+  }
+
   Future<void> scheduleTimetable() async {
     if (!_ready) return;
     try {
@@ -126,31 +144,40 @@ class Notifications {
 
   // ---------------- push (email) ----------------
 
-  /// Push registration can fail (no network, Play services busy); it must never stop the rest of startup.
+  /// Push registration can fail (no network, Play services busy, permission denied). It never stops the
+  /// reminders above; it's retried, and the outcome is shown in the app.
   Future<void> _initPush() async {
     final fm = FirebaseMessaging.instance;
     try {
-      await fm.requestPermission();
+      final perm = await fm.requestPermission();
+      if (perm.authorizationStatus == AuthorizationStatus.denied) {
+        pushProblem = 'Notifications are turned off for Companion in Android settings.';
+        pushRegistered.value = false;
+        return;
+      }
     } catch (_) {}
     Future<void> register(String? token) async {
-      if (token == null) return;
-      try {
-        await Api.instance.post('/v1/devices', {'token': token});
-      } catch (_) {}
+      if (token == null) throw StateError('no push token');
+      await Api.instance.post('/v1/devices', {'token': token}); // throws on failure, so the retry below sees it
     }
 
-    // Retry the token a few times, spaced out, in the background.
-    () async {
-      for (var attempt = 0; attempt < 4; attempt++) {
-        try {
-          await register(await fm.getToken());
-          return;
-        } catch (_) {
-          await Future<void>.delayed(Duration(seconds: 20 * (attempt + 1)));
-        }
+    for (var attempt = 0; attempt < 4; attempt++) {
+      try {
+        await register(await fm.getToken());
+        pushRegistered.value = true;
+        pushProblem = null;
+        break;
+      } catch (e) {
+        pushProblem = e is ApiException
+            ? 'The server didn\'t accept this phone: ${e.message}'
+            : 'Couldn\'t register this phone for email alerts.';
+        if (attempt == 3) pushRegistered.value = false;
+        await Future<void>.delayed(Duration(seconds: 15 * (attempt + 1)));
       }
-    }();
-    fm.onTokenRefresh.listen(register);
+    }
+    if (_listening) return;
+    _listening = true;
+    fm.onTokenRefresh.listen((t) => register(t).then((_) => pushRegistered.value = true, onError: (_) {}));
     // While the app is open, show the push as a normal notification.
     FirebaseMessaging.onMessage.listen((m) {
       final n = m.notification;

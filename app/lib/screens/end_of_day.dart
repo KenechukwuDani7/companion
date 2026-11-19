@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../assistant/controller.dart';
 import '../data/api.dart';
+import '../data/notifications.dart';
 import '../ui/pressable.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -50,6 +51,7 @@ class _EndOfDayScreenState extends State<EndOfDayScreen> {
     setState(() => item['doneAt'] = done ? 'now' : null);
     try {
       await Api.instance.post(path, {'done': done});
+      if (path.contains('/schedule/')) Notifications.instance.scheduleTimetable();
     } catch (_) {
       if (mounted) setState(() => item['doneAt'] = done ? null : 'now');
     }

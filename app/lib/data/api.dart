@@ -4,9 +4,12 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 
 class ApiException implements Exception {
-  ApiException(this.status, this.message);
+  ApiException(this.status, this.message, [this.body]);
   final int status;
   final String message;
+
+  /// The error response body, when the server sent JSON.
+  final Map<String, dynamic>? body;
   @override
   String toString() => 'API $status: $message';
 }
@@ -48,7 +51,13 @@ class Api {
 
   dynamic _decode(http.Response r) {
     final body = r.body.isEmpty ? null : jsonDecode(r.body);
-    if (r.statusCode >= 400) throw ApiException(r.statusCode, (body is Map ? body['error'] : null)?.toString() ?? 'error');
+    if (r.statusCode >= 400) {
+      throw ApiException(
+        r.statusCode,
+        (body is Map ? body['error'] : null)?.toString() ?? 'error',
+        body is Map<String, dynamic> ? body : null,
+      );
+    }
     return body;
   }
 

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../assistant/controller.dart';
 import '../data/api.dart';
+import '../data/notifications.dart';
 import '../ui/pressable.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -136,6 +137,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     setState(() => it['doneAt'] = done ? 'now' : null); // optimistic
     try {
       await Api.instance.post('/v1/schedule/${it['id']}/done', {'done': done});
+      Notifications.instance.scheduleTimetable(); // a ticked session's reminder is dropped
     } catch (_) {
       if (mounted) setState(() => it['doneAt'] = done ? null : 'now');
     }

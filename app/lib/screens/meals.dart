@@ -40,12 +40,15 @@ class MealsScreenState extends State<MealsScreen> {
     load();
   }
 
+  int _request = 0; // only the newest day may update the page
+
   Future<void> load() async {
+    final mine = ++_request;
     try {
       final m = await Api.instance.get('/v1/meals', {'date': isoDay(_day)}) as Map<String, dynamic>;
-      if (mounted) setState(() => (_m = m, _error = null));
+      if (mounted && mine == _request) setState(() => (_m = m, _error = null));
     } catch (e) {
-      if (mounted) setState(() => _error = e is ApiException ? e.message : 'Couldn\'t load. Pull to retry.');
+      if (mounted && mine == _request) setState(() => _error = e is ApiException ? e.message : 'Couldn\'t load. Pull to retry.');
     }
   }
 
@@ -67,23 +70,29 @@ class MealsScreenState extends State<MealsScreen> {
     return PageList(
       onRefresh: load,
       children: [
-        PageTitle(
-          'Meals',
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _dayArrow(Icons.chevron_left_rounded, 'Previous day', () => _shiftDay(-1)),
-              SizedBox(
-                width: 92,
-                child: Text(
-                  _isToday ? 'Today' : shortDate(isoDay(_day)),
-                  textAlign: TextAlign.center,
-                  style: AppText.label.copyWith(color: Palette.text),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            Text('Meals', style: AppText.headline),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _dayArrow(Icons.chevron_left_rounded, 'Previous day', () => _shiftDay(-1)),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 72),
+                  child: Text(
+                    _isToday ? 'Today' : shortDate(isoDay(_day)),
+                    textAlign: TextAlign.center,
+                    style: AppText.label.copyWith(color: Palette.text),
+                  ),
                 ),
-              ),
-              _dayArrow(Icons.chevron_right_rounded, 'Next day', _isToday ? null : () => _shiftDay(1)),
-            ],
-          ),
+                _dayArrow(Icons.chevron_right_rounded, 'Next day', _isToday ? null : () => _shiftDay(1)),
+              ],
+            ),
+          ],
         ),
         const SizedBox(height: 18),
         if (_error != null)
@@ -95,10 +104,11 @@ class MealsScreenState extends State<MealsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
                 children: [
                   Text(_isToday ? 'Eaten today' : 'Eaten', style: AppText.cardLabel),
-                  const Spacer(),
                   if (target != null) Text('target ${grouped(target)}', style: AppText.label.copyWith(color: Palette.text)),
                 ],
               ),
@@ -126,16 +136,28 @@ class MealsScreenState extends State<MealsScreen> {
         ),
         const SizedBox(height: Space.gap),
         if (_isToday)
-          Row(
-            children: [
-              Expanded(
-                child: PillButton('Snap meal', icon: Icons.photo_camera_outlined, busy: _snapping, onTap: _snap),
-              ),
-              const SizedBox(width: Space.gap),
-              Expanded(
-                child: PillButton('Type it', primary: false, icon: Icons.edit_outlined, onTap: () => _mealSheet()),
-              ),
-            ],
+          // Side by side normally; stacked when the screen is narrow or the text is large.
+          LayoutBuilder(
+            builder: (context, c) {
+              final stack = c.maxWidth / MediaQuery.textScalerOf(context).scale(1) < 300;
+              final snap = PillButton('Snap meal', icon: Icons.photo_camera_outlined, busy: _snapping, onTap: _snap);
+              final type = PillButton('Type it', primary: false, icon: Icons.edit_outlined, onTap: () => _mealSheet());
+              return stack
+                  ? Column(
+                      children: [
+                        snap,
+                        const SizedBox(height: Space.gap),
+                        type,
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Expanded(child: snap),
+                        const SizedBox(width: Space.gap),
+                        Expanded(child: type),
+                      ],
+                    );
+            },
           ),
         if (_snapping) ...[const SizedBox(height: 8), Text('Checking the photo. This can take up to a minute.', style: AppText.label)],
         const SizedBox(height: Space.section),

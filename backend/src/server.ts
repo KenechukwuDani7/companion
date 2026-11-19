@@ -48,7 +48,7 @@ import type { GmailPush } from "./inbox/push.js";
 import { GmailAuthError, type GmailClient } from "./finance/gmail.js";
 import { summarize } from "./finance/summary.js";
 import { syncOpay, tagTransaction } from "./finance/sync.js";
-import { applyExplanation, ExplainError, planExplanation, type Part } from "./finance/explain.js";
+import { applyExplanation, ExplainError, LedgerConflictError, planExplanation, type Part } from "./finance/explain.js";
 import { INCOME_CATEGORIES, SPEND_CATEGORIES } from "./finance/types.js";
 import { isIsoDate, resolveDate, todayIn } from "./lib/time.js";
 import { dayView, goalsView, mealsView, weightView } from "./lib/views.js";
@@ -56,13 +56,14 @@ import { GMAIL_ACCOUNTS, type GmailAccount } from "./finance/gmail.js";
 import { syncInbox, type Judge } from "./inbox/sync.js";
 import { todayCards } from "./inbox/today.js";
 import { refreshReadState } from "./inbox/readState.js";
-import type { InboxKind } from "./inbox/types.js";
+import { needsAction, type InboxKind } from "./inbox/types.js";
 import { AttachmentError, AttachmentInput, MAX_ATTACHMENTS, prepareAttachments, readPdf } from "./assistant/attachments.js";
 import { extractSchedule } from "./schedule/extract.js";
 import type { MealAnalyzer } from "./meals/photo.js";
 import type { Notifier } from "./notify/push.js";
 import type { WebSearch } from "./web/exa.js";
 import type { JobberClient } from "./jobber/feed.js";
+import { DailyLimitError, type Meter } from "./lib/usage.js";
 
 export interface ServerDeps {
   verify: Verifier;
@@ -87,6 +88,8 @@ export interface ServerDeps {
   webSearch?: WebSearch;
   /** Read-only Jobber feed; absent if not configured. */
   jobber?: JobberClient;
+  /** AI spend ledger and daily cap; absent in tests. */
+  meter?: Meter;
   /** Push and daily routes; off unless configured. */
   internal?: { verify: InternalVerifier; push: GmailPush };
 }
@@ -251,11 +254,13 @@ export function buildServer(deps: ServerDeps): Server {
         if (err instanceof AttachmentError) throw new HttpError(400, err.message);
         throw err;
       }
+      await deps.meter?.check();
       const t0 = Date.now();
       const result = await chat({
         client: deps.chatClient, modelId: deps.chatModelId, history: messages, page: body.data.context, attachments: prepared,
         ctx: { uid, repo: deps.repo, timeZone: deps.timeZone, readMail: mailReader(deps), analyzeMeal: deps.analyzeMeal, webSearch: deps.webSearch, jobber: deps.jobber },
       });
+      await deps.meter?.record("chat", deps.chatModelId, result.usage);
       deps.log("chat", {
         ms: Date.now() - t0, steps: result.steps, tools: result.toolCalls.map((t) => t.name), usage: result.usage,
         ...(attachments.length ? { attachments: attachments.map((a) => a.kind) } : {}),
@@ -265,7 +270,7 @@ export function buildServer(deps: ServerDeps): Server {
 
     if (req.method === "GET" && path === "/v1/proposals") {
       const status = url.searchParams.get("status") as ProposalStatus | null;
-      if (status && !["pending", "applied", "dismissed", "failed"].includes(status)) throw new HttpError(400, "bad status");
+      if (status && !["pending", "applying", "applied", "dismissed", "failed"].includes(status)) throw new HttpError(400, "bad status");
       return json(res, 200, { proposals: await deps.repo.listProposals(uid, status ?? undefined) });
     }
 
@@ -297,7 +302,18 @@ export function buildServer(deps: ServerDeps): Server {
       if (account && !(GMAIL_ACCOUNTS as readonly string[]).includes(account)) throw new HttpError(400, "bad account");
       const kinds = url.searchParams.get("kind")?.split(",").filter(Boolean) as InboxKind[] | undefined;
       const items = await deps.repo.listInbox(uid, { ...(account ? { account } : {}), ...(kinds?.length ? { kinds } : {}), visibleOnly: true, limit: 200 });
-      return json(res, 200, { items: url.searchParams.get("include_done") ? items : items.filter((i) => !i.doneAt) });
+      const shown = url.searchParams.get("include_done") ? items : items.filter((i) => !i.doneAt);
+      return json(res, 200, { items: shown.map((i) => ({ ...i, needs_action: needsAction(i) })) });
+    }
+
+    // Opened from the app: mail that needs action is only marked read; anything else is done.
+    const openedM = /^\/v1\/inbox\/((?:personal|work):[A-Za-z0-9]{6,40})\/opened$/.exec(path);
+    if (req.method === "POST" && openedM) {
+      const item = (await deps.repo.listInbox(uid, { limit: 500 })).find((i) => i.id === openedM[1]);
+      if (!item) return json(res, 404, { error: "not found" });
+      if (needsAction(item)) { await deps.repo.updateInboxItem(uid, item.id, { readAt: new Date().toISOString() }); return json(res, 200, { done: false }); }
+      await deps.repo.markInboxDone(uid, item.id, true);
+      return json(res, 200, { done: true });
     }
 
     const doneM = /^\/v1\/inbox\/((?:personal|work):[A-Za-z0-9]{6,40})\/done$/.exec(path);
@@ -373,6 +389,7 @@ export function buildServer(deps: ServerDeps): Server {
         return json(res, 200, { ok: true, summary: plan.summary });
       } catch (err) {
         if (err instanceof ExplainError) throw new HttpError(422, err.message);
+        if (err instanceof LedgerConflictError) throw new HttpError(409, err.message);
         throw err;
       }
     }
@@ -511,9 +528,11 @@ export function buildServer(deps: ServerDeps): Server {
         }
       }
       if (text.length < 20) throw new HttpError(400, "send a PDF or paste the timetable text");
+      await deps.meter?.check();
       const t0 = Date.now();
       try {
         const r = await extractSchedule({ client: deps.chatClient, modelId: deps.chatModelId, text, today: todayIn(tz).date, source: b.source });
+        await deps.meter?.record("schedule_import", deps.chatModelId, r.usage);
         deps.log("schedule extract", { ms: Date.now() - t0, items: r.items.length, dropped: r.dropped.length, usage: r.usage });
         return json(res, 200, { items: r.items, dropped: r.dropped });
       } catch (err) {
@@ -524,9 +543,12 @@ export function buildServer(deps: ServerDeps): Server {
 
     if (req.method === "POST" && path === "/v1/schedule") {
       const b = parse(ScheduleSave, await readJson(req, 2 * 1024 * 1024));
-      if (b.replace_source) await deps.repo.deleteScheduleSource(uid, b.replace_source);
+      if (b.replace_source) {
+        if (b.items.some((i) => i.source !== b.replace_source)) throw new HttpError(400, "every item must come from replace_source");
+        return json(res, 200, await deps.repo.replaceScheduleSource(uid, b.replace_source, b.items));
+      }
       await deps.repo.putScheduleItems(uid, b.items);
-      return json(res, 200, { saved: b.items.length });
+      return json(res, 200, { saved: b.items.length, removed: 0 });
     }
 
     if (req.method === "GET" && path === "/v1/schedule") {
@@ -541,6 +563,10 @@ export function buildServer(deps: ServerDeps): Server {
       const body = (await readJson(req)) as { done?: unknown };
       if (typeof body.done !== "boolean") throw new HttpError(400, "done must be true or false");
       return (await deps.repo.setScheduleDone(uid, schM[1]!, body.done)) ? json(res, 200, { ok: true }) : json(res, 404, { error: "not found" });
+    }
+
+    if (req.method === "GET" && path === "/v1/usage") {
+      return deps.meter ? json(res, 200, await deps.meter.today()) : json(res, 503, { error: "usage tracking is off" });
     }
 
     // ---------- Jobber (read-only) ----------
@@ -607,11 +633,13 @@ export function buildServer(deps: ServerDeps): Server {
     // Draft ideas from the web: Ichaka writes, the user picks and edits.
     if (req.method === "POST" && path === "/v1/drafts/suggest") {
       const b = parse(z.object({ topic: z.string().trim().min(2).max(300) }), await readJson(req));
+      await deps.meter?.check();
       const result = await chat({
         client: deps.chatClient, modelId: deps.chatModelId, page: "Content",
         history: [{ role: "user", text: `Write 3 different X post drafts (each under 280 characters, no hashtags unless natural) about: ${b.topic}. If it needs current facts, use web_search first and only use facts from the results. Reply with ONLY JSON: {"drafts":["...","...","..."]}. Do not save them.` }],
         ctx: { uid, repo: deps.repo, timeZone: tz, webSearch: deps.webSearch },
       });
+      await deps.meter?.record("draft_ideas", deps.chatModelId, result.usage);
       const j = result.reply.slice(result.reply.indexOf("{"), result.reply.lastIndexOf("}") + 1);
       let drafts: string[] = [];
       try { drafts = (JSON.parse(j).drafts as unknown[]).filter((d): d is string => typeof d === "string" && d.trim().length > 0).slice(0, 3); } catch { /* below */ }
@@ -641,11 +669,11 @@ export function buildServer(deps: ServerDeps): Server {
       const [, id, action] = m as unknown as [string, string, string];
       if (action === "apply") {
         const r = await applyProposal(id, { uid, repo: deps.repo, timeZone: deps.timeZone });
-        return r.ok ? json(res, 200, { proposal: r.proposal }) : json(res, r.status, { error: r.error });
+        return r.ok ? json(res, 200, { proposal: r.proposal }) : json(res, r.status, { error: r.error, ...(r.current ? { status: r.current } : {}) });
       }
-      return (await dismissProposal(id, { uid, repo: deps.repo }))
-        ? json(res, 200, { ok: true })
-        : json(res, 409, { error: "proposal is not pending" });
+      if (await dismissProposal(id, { uid, repo: deps.repo })) return json(res, 200, { ok: true });
+      const cur = await deps.repo.getProposal(uid, id);
+      return json(res, 409, { error: "proposal is not pending", ...(cur ? { status: cur.status } : {}) });
     }
 
     throw new HttpError(404, "not found");
@@ -655,6 +683,7 @@ export function buildServer(deps: ServerDeps): Server {
     routes(req, res).catch((err: unknown) => {
       if (err instanceof AuthError) return json(res, err.status, { error: err.message });
       if (err instanceof HttpError) return json(res, err.status, { error: err.message });
+      if (err instanceof DailyLimitError) return json(res, 429, { error: err.message });
       deps.log("unhandled error", { severity: "ERROR", path: req.url, detail: err instanceof Error ? err.message : String(err) });
       if (!res.headersSent) json(res, 500, { error: "internal error" });
     });
@@ -667,7 +696,7 @@ export function buildServer(deps: ServerDeps): Server {
       handleVoiceSocket(ws, {
         verify: deps.verify, repo: deps.repo, sonicClient: deps.sonicClient, timeZone: deps.timeZone,
         voiceId: deps.voiceId, modelId: deps.sonicModelId, log: deps.log, readMail: mailReader(deps),
-        chatClient: deps.chatClient, chatModelId: deps.chatModelId, webSearch: deps.webSearch, jobber: deps.jobber,
+        chatClient: deps.chatClient, chatModelId: deps.chatModelId, webSearch: deps.webSearch, jobber: deps.jobber, meter: deps.meter,
       }),
     );
   });

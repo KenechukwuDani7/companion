@@ -29,6 +29,7 @@ import type { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import type { Proposal, Repo } from "../data/types.js";
 import { AuthError, type Verifier } from "../auth.js";
 import type { ToolContext } from "../tools/registry.js";
+import type { Meter } from "../lib/usage.js";
 import { INPUT_SAMPLE_RATE, SonicSession } from "./sonic.js";
 import { runThink, THINK_TOOL, VoiceHistory, voicePrompt } from "./think.js";
 
@@ -48,6 +49,7 @@ export interface RelayDeps {
   chatModelId: string;
   webSearch?: ToolContext["webSearch"];
   jobber?: ToolContext["jobber"];
+  meter?: Meter;
   timeZone: string;
   voiceId: string;
   modelId: string;
@@ -55,8 +57,19 @@ export interface RelayDeps {
   readMail?: ToolContext["readMail"];
 }
 
+/** RMS of 16-bit PCM above a quiet-room level: someone is talking, not just an open mic. */
+export function isSpeech(pcm: Buffer, threshold = 500): boolean {
+  let sum = 0;
+  const n = Math.floor(pcm.length / 2);
+  if (!n) return false;
+  for (let i = 0; i < n; i++) { const v = pcm.readInt16LE(i * 2); sum += v * v; }
+  return Math.sqrt(sum / n) > threshold;
+}
+
 export function handleVoiceSocket(ws: WebSocket, deps: RelayDeps): void {
   let session: SonicSession | undefined;
+  const openedAt = Date.now();
+  let sonicUsage: unknown;
   const history = new VoiceHistory();
   let starting = false;
   let closed = false;
@@ -78,7 +91,7 @@ export function handleVoiceSocket(ws: WebSocket, deps: RelayDeps): void {
     send({ type: "closed", reason });
     await session?.close().catch(() => undefined);
     if (ws.readyState === ws.OPEN) ws.close(1000, reason);
-    deps.log("voice session closed", { reason });
+    deps.log("voice session closed", { reason, seconds: Math.round((Date.now() - openedAt) / 1000), ...(sonicUsage ? { sonic_usage: sonicUsage } : {}) });
   };
 
   const startTimer = setTimeout(() => void finish("no_start"), START_TIMEOUT_MS);
@@ -103,7 +116,7 @@ export function handleVoiceSocket(ws: WebSocket, deps: RelayDeps): void {
         if (name !== THINK_TOOL.name) return { error: `unknown tool ${name}` };
         lastActivity = Date.now();
         return runThink(input, {
-          client: deps.chatClient, modelId: deps.chatModelId, ctx, history, page, log: deps.log,
+          client: deps.chatClient, modelId: deps.chatModelId, ctx, history, page, log: deps.log, meter: deps.meter,
           onProposal: (proposal: Proposal) => send({ type: "proposal", proposal }),
         });
       },
@@ -143,6 +156,7 @@ export function handleVoiceSocket(ws: WebSocket, deps: RelayDeps): void {
             void finish("sonic_closed");
             break;
           case "usage":
+            sonicUsage = e.usage;
             break;
         }
       },
@@ -172,7 +186,8 @@ export function handleVoiceSocket(ws: WebSocket, deps: RelayDeps): void {
       const buf = Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data as ArrayBuffer);
       if (buf.length === 0 || buf.length > MAX_AUDIO_FRAME || buf.length % 2 !== 0) return;
       lastPhoneAudio = Date.now();
-      lastActivity = Date.now();
+      // Only real speech keeps the session open; a quiet open mic still times out after IDLE_MS (silence is billed).
+      if (isSpeech(buf)) lastActivity = Date.now();
       session.sendAudio(buf);
       return;
     }

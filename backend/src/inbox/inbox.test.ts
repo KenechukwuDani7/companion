@@ -114,18 +114,21 @@ describe("syncInbox", () => {
 
 import { refreshReadState } from "./readState.js";
 describe("refreshReadState", () => {
-  it("marks items done once the email is read or archived in Gmail", async () => {
+  it("keeps read mail that needs action open; archived mail and read info mail are done", async () => {
     const repo = new MemoryRepo();
     const base = { account: "work" as const, receivedAt: new Date().toISOString(), date: "2026-11-19", from: "a@startups.aws", fromName: "AWS", subject: "x", kind: "startup_program" as const, visible: true, notify: true, summary: "x", classifiedBy: "rule" as const };
     await repo.addInboxItemsIfNew(UID, [
       { ...base, id: "work:unread1", gmailId: "unread1" },
       { ...base, id: "work:read1", gmailId: "read1" },
       { ...base, id: "work:archived1", gmailId: "archived1" },
+      { ...base, id: "work:info1", gmailId: "info1", notify: false, data: { actionOrDecision: false } },
     ]);
-    const labels: Record<string, string[]> = { unread1: ["INBOX", "UNREAD"], read1: ["INBOX"], archived1: ["UNREAD"] };
+    const labels: Record<string, string[]> = { unread1: ["INBOX", "UNREAD"], read1: ["INBOX"], archived1: ["UNREAD"], info1: ["INBOX"] };
     const r = await refreshReadState({ uid: UID, account: "work", repo, gmail: { labels: async (id) => labels[id] ?? [] } });
-    expect(r).toEqual({ checked: 3, done: 2 });
-    expect((await repo.listInbox(UID, {})).filter((i) => !i.doneAt).map((i) => i.id)).toEqual(["work:unread1"]);
+    expect(r).toEqual({ checked: 4, done: 2, read: 1 });
+    const items = await repo.listInbox(UID, {});
+    expect(items.filter((i) => !i.doneAt).map((i) => i.id).sort()).toEqual(["work:read1", "work:unread1"]);
+    expect(items.find((i) => i.id === "work:read1")?.readAt).toBeDefined();
   });
 });
 
@@ -139,5 +142,38 @@ describe("email tools", () => {
     expect(list.items.map((i: any) => i.id)).toEqual(["personal:abc123"]);
     expect(await runTool("read_email", { id: "personal:abc123" }, ctx)).toMatchObject({ text: "Thanks for applying. See [link]" });
     expect(await runTool("read_email", { id: "bad" }, ctx)).toMatchObject({ error: expect.stringContaining("get_inbox") });
+  });
+});
+
+describe("audit 7: sorting failures and backlogs", () => {
+  const msg = (n: number, subject = `Question ${n}`) => ({ id: `m${n}`, internalDate: Date.parse("2026-11-18T10:00:00Z") + n * 1000, from: "Pat <pat@acme.com>", subject, text: "Hi, can you help?", threadId: `t${n}` });
+  it("retries an email whose model call failed, and notifies when it turns out to need action", async () => {
+    const repo = new MemoryRepo();
+    const gmail = { search: async () => ["m1"], message: async () => msg(1, "Interview invite") };
+    let fail = true;
+    const judge = async () => { if (fail) throw new Error("throttled"); return '{"kind":"hiring_reply","action_needed":true,"summary":"Acme wants an interview"}'; };
+    const notified: string[] = [];
+    const onNotify = async (items: { id: string }[]) => { notified.push(...items.map((i) => i.id)); };
+    const now = new Date("2026-11-18T20:00:00Z");
+    await syncInbox({ uid: UID, account: "personal", repo, gmail, judge, timeZone: TZ, now, onNotify });
+    expect((await repo.listInbox(UID, {}))[0]).toMatchObject({ kind: "other", retry: true });
+    fail = false;
+    const r = await syncInbox({ uid: UID, account: "personal", repo, gmail, judge, timeZone: TZ, now, onNotify });
+    expect(r.reclassified).toBe(1);
+    expect((await repo.listInbox(UID, {}))[0]).toMatchObject({ kind: "hiring_reply", notify: true, classifiedBy: "model" });
+    expect((await repo.listInbox(UID, {}))[0]?.retry).toBeUndefined();
+    expect(notified).toEqual(["personal:m1"]);
+  });
+  it("works through a backlog oldest first and only moves the cursor past mail it read", async () => {
+    const repo = new MemoryRepo();
+    const all = Array.from({ length: 450 }, (_, i) => i + 1); // 450 new messages
+    const gmail = { search: async () => all.map((n) => `m${n}`).reverse(), message: async (id: string) => msg(Number(id.slice(1))) };
+    const now = new Date("2026-11-18T20:00:00Z");
+    const first = await syncInbox({ uid: UID, account: "personal", repo, gmail, timeZone: TZ, now });
+    expect(first).toMatchObject({ added: 300, backlog: 150 });
+    expect((await repo.getInboxSync(UID, "personal"))!.syncedThrough).toBe(Math.floor(msg(300).internalDate / 1000));
+    const second = await syncInbox({ uid: UID, account: "personal", repo, gmail, timeZone: TZ, now });
+    expect(second.added).toBe(150);
+    expect(second.backlog).toBeUndefined();
   });
 });

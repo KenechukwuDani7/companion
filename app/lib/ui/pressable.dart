@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 
 /// Anything tappable: scales to 0.97 the moment the finger lands (not on release), 120 ms ease-out.
+/// Also focusable: Tab moves to it, Enter or Space activates it, and a ring shows where focus is.
 class Pressable extends StatefulWidget {
-  const Pressable({super.key, required this.child, this.onTap, this.scale = 0.97, this.semanticLabel});
+  const Pressable({super.key, required this.child, this.onTap, this.scale = 0.97, this.semanticLabel, this.selected});
   final Widget child;
   final VoidCallback? onTap;
   final double scale;
   final String? semanticLabel;
+
+  /// For tabs and filter pills: announced as selected / not selected.
+  final bool? selected;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -15,6 +19,7 @@ class Pressable extends StatefulWidget {
 
 class _PressableState extends State<Pressable> {
   bool _down = false;
+  bool _focused = false;
 
   void _set(bool v) {
     if (_down != v) setState(() => _down = v);
@@ -26,14 +31,39 @@ class _PressableState extends State<Pressable> {
     return Semantics(
       button: true,
       enabled: enabled,
+      selected: widget.selected,
       label: widget.semanticLabel,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: enabled ? (_) => _set(true) : null,
-        onTapUp: enabled ? (_) => _set(false) : null,
-        onTapCancel: enabled ? () => _set(false) : null,
-        onTap: widget.onTap,
-        child: AnimatedScale(scale: _down ? widget.scale : 1, duration: Motion.press, curve: Motion.easeOut, child: widget.child),
+      child: FocusableActionDetector(
+        enabled: enabled,
+        onShowFocusHighlight: (v) => setState(() => _focused = v),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap?.call();
+              return null;
+            },
+          ),
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: enabled ? (_) => _set(true) : null,
+          onTapUp: enabled ? (_) => _set(false) : null,
+          onTapCancel: enabled ? () => _set(false) : null,
+          onTap: widget.onTap,
+          child: AnimatedScale(
+            scale: _down ? widget.scale : 1,
+            duration: Motion.press,
+            curve: Motion.easeOut,
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Radii.tile),
+                border: _focused ? Border.all(color: Palette.text, width: 2) : null,
+              ),
+              child: widget.child,
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -15,6 +15,7 @@ import { getMessaging } from "firebase-admin/messaging";
 import { fcmNotifier } from "./notify/push.js";
 import { exaSearch } from "./web/exa.js";
 import { jobberClient } from "./jobber/feed.js";
+import { meter } from "./lib/usage.js";
 
 /** Structured logs: Cloud Run turns one JSON object per line into a log entry. Never log tokens or audio. */
 function log(message: string, extra: Record<string, unknown> = {}): void {
@@ -30,14 +31,17 @@ const inboxes = Object.fromEntries(Object.entries(gmailAccounts).map(([a, c]) =>
 const chat = chatClient(cfg.AWS_REGION, credentials);
 const repo = new FirestoreRepo(getFirestore());
 
-const judge = bedrockJudge(chat, cfg.CHAT_MODEL_ID);
+const usage = cfg.OWNER_UID ? meter(repo, cfg.OWNER_UID, cfg.TIMEZONE, cfg.DAILY_AI_LIMIT_USD, log) : undefined;
+// Over the daily cap, inbox sorting falls back to rules (the judge throws, which sync treats as "try again later").
+const judge = bedrockJudge(chat, cfg.CHAT_MODEL_ID, async (t) => { await usage?.record("inbox_sort", cfg.CHAT_MODEL_ID, t); });
+const meteredJudge: typeof judge = async (prompt) => { await usage?.check(); return judge(prompt); };
 const notify = fcmNotifier(() => getMessaging(), repo, log);
 const webSearch = cfg.EXA_API_KEY ? exaSearch(cfg.EXA_API_KEY) : undefined;
 const jobber = cfg.JOBBER_URL && cfg.JOBBER_TOKEN ? jobberClient(cfg.JOBBER_URL, cfg.JOBBER_TOKEN) : undefined;
 const internal = process.env.INVOKER_SA && process.env.PUBLIC_URL && process.env.GMAIL_PUSH_TOPIC && cfg.OWNER_UID && cfg.OWNER_UID !== "pending"
   ? {
       verify: makeInternalVerifier({ serviceAccount: process.env.INVOKER_SA, publicUrl: process.env.PUBLIC_URL }),
-      push: new GmailPush({ uid: cfg.OWNER_UID, repo, inboxes, judge, notify, timeZone: cfg.TIMEZONE, topic: process.env.GMAIL_PUSH_TOPIC, log }),
+      push: new GmailPush({ uid: cfg.OWNER_UID, repo, inboxes, judge: meteredJudge, notify, timeZone: cfg.TIMEZONE, topic: process.env.GMAIL_PUSH_TOPIC, log }),
     }
   : undefined;
 
@@ -53,7 +57,7 @@ const server = buildServer({
   log,
   gmail: inboxes.personal,
   inboxes,
-  judge,
+  judge: meteredJudge,
   analyzeMeal: mealAnalyzer({ nvidiaKey: cfg.NVIDIA_API_KEY, model: cfg.MEAL_MODEL_ID, bedrock: chat, log }),
   notify,
   webSearch,

@@ -14,6 +14,8 @@ const Env = z.object({
   MEAL_MODEL_ID: z.string().default("google/gemma-4-31b-it"),
   /** Exa key for Ichaka's web search (Secret Manager on Cloud Run). Without it, web questions get "can't look that up". */
   EXA_API_KEY: z.string().min(1).optional(),
+  /** Estimated AI spend allowed per day (USD, before credits). New assistant requests stop for the day once reached. */
+  DAILY_AI_LIMIT_USD: z.coerce.number().positive().default(5),
   /** Read-only Jobber feed (the owner's matched jobs and contacts) on the Jobber Worker. */
   JOBBER_URL: z.string().url().optional(),
   JOBBER_TOKEN: z.string().min(20).optional(),
