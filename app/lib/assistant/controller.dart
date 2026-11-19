@@ -166,9 +166,13 @@ class AssistantController extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// A typed reply still in flight would land in the new chat, so wait for it.
+  bool get canStartNewChat => messages.isNotEmpty && !thinking;
   /// Files the current conversation into history and starts an empty one.
-  void newChat() {
+  /// Ends a live voice session first, so the new chat doesn't inherit what Ichaka heard.
+  Future<void> newChat() async {
     if (thinking) return;
+    if (voiceActive) await stopVoice();
     if (messages.isNotEmpty) history.insert(0, Conversation(_started, List.of(messages)));
     messages.clear();
     _started = DateTime.now();

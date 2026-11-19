@@ -253,8 +253,12 @@ class _AssistantPanelState extends State<AssistantPanel> {
       children: [
         Text(AppConfig.assistantName, style: AppText.title),
         const SizedBox(width: 8),
-        Text(_status(), style: AppText.label),
-        const Spacer(),
+        Expanded(child: Text(_status(), style: AppText.label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        const SizedBox(width: 8),
+        if (!_showHistory && _ctrl.messages.isNotEmpty) ...[
+          _NewChatButton(onTap: _ctrl.canStartNewChat ? _ctrl.newChat : null),
+          const SizedBox(width: 8),
+        ],
         if (!_ctrl.voiceActive) ...[
           RoundIconButton(
             icon: _showHistory ? Icons.chat_bubble_outline_rounded : Icons.history_rounded,
@@ -262,10 +266,6 @@ class _AssistantPanelState extends State<AssistantPanel> {
             onTap: () => setState(() => _showHistory = !_showHistory),
           ),
           const SizedBox(width: 8),
-          if (!_showHistory && _ctrl.messages.isNotEmpty) ...[
-            RoundIconButton(icon: Icons.edit_square, label: 'New chat', onTap: _ctrl.newChat),
-            const SizedBox(width: 8),
-          ],
         ],
         RoundIconButton(icon: Icons.keyboard_arrow_down_rounded, label: 'Close', onTap: _ctrl.closePanel),
       ],
@@ -461,6 +461,40 @@ class _AssistantPanelState extends State<AssistantPanel> {
 }
 
 /// A photo thumbnail or a PDF tile. With [onRemove] it shows an × (the composer); without, it's read-only (a sent message).
+/// Labelled so it reads as "start over" at a glance; dims while a reply is still coming.
+class _NewChatButton extends StatelessWidget {
+  const _NewChatButton({required this.onTap});
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap == null
+        ? null
+        : () {
+            HapticFeedback.lightImpact();
+            onTap!();
+          },
+    semanticLabel: 'New chat',
+    child: AnimatedOpacity(
+      opacity: onTap == null ? 0.4 : 1,
+      duration: const Duration(milliseconds: 150),
+      child: Container(
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: Palette.surface, borderRadius: BorderRadius.circular(Radii.pill)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.add_rounded, size: 18, color: Palette.text),
+            const SizedBox(width: 6),
+            Text('New chat', style: AppText.label.copyWith(color: Palette.text, fontWeight: FontWeight.w600)),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 class _AttachmentThumb extends StatelessWidget {
   const _AttachmentThumb({required this.a, required this.size, this.onRemove});
   final Attachment a;
