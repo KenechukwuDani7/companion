@@ -32,12 +32,14 @@ class Notifications {
     channelDescription: 'End of day check-in, weigh-in, DevCareer sessions',
     importance: Importance.high,
     priority: Priority.high,
+    groupKey: 'reminders',
   );
   static const _email = AndroidNotificationDetails(
     'email',
     'Email',
     channelDescription: 'Emails that need you',
     importance: Importance.high,
+    groupKey: 'email',
   );
 
   /// Safe to call again after a failure; concurrent calls share one attempt.

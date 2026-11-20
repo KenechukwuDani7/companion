@@ -54,6 +54,8 @@ class BubbleService : Service() {
             .setContentText("Tap the bubble to talk.")
             .addAction(Notification.Action.Builder(null, "Hide bubble", off).build())
             .setOngoing(true)
+            // Its own group: otherwise Android bundles it with reminders and the bundle can't be swiped away.
+            .setGroup("bubble")
             .build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(ID, n)
     }
