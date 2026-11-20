@@ -67,6 +67,9 @@ class InboxScreenState extends State<InboxScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text('Marked done: ${it['subject'] ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis),
+        // Flutter keeps snackbars with an action up until tapped unless told otherwise.
+        persist: false,
+        duration: const Duration(seconds: 5),
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () async {
