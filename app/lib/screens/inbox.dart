@@ -136,13 +136,14 @@ class InboxScreenState extends State<InboxScreen> {
               for (final f in _filters.keys)
                 Pressable(
                   selected: _filter == f,
-                  semanticLabel: f,
                   onTap: () {
                     if (_filter == f) return;
                     setState(() => (_filter = f, _loading = true, _items = []));
                     _load();
                   },
                   child: Container(
+                    constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+                    alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                     decoration: BoxDecoration(
                       color: _filter == f ? Palette.text : Palette.surface,

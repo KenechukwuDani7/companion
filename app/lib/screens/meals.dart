@@ -170,7 +170,7 @@ class MealsScreenState extends State<MealsScreen> {
   Widget _dayArrow(IconData icon, String label, VoidCallback? onTap) => Pressable(
     onTap: onTap,
     semanticLabel: label,
-    child: SizedBox(width: 40, height: 40, child: Icon(icon, color: onTap == null ? Palette.tertiary : Palette.text)),
+    child: SizedBox(width: 44, height: 44, child: Icon(icon, color: onTap == null ? Palette.tertiary : Palette.text)),
   );
 
   Widget _mealCard(Map<String, dynamic> meal) => SurfaceCard(

@@ -170,8 +170,10 @@ class ChoicePills<T> extends StatelessWidget {
             HapticFeedback.selectionClick();
             onChanged(e.key);
           },
-          semanticLabel: e.value,
+          selected: e.key == value,
           child: Container(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+            alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: e.key == value ? Palette.text : Palette.surface,

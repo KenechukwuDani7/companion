@@ -80,7 +80,7 @@ class Notifications {
       body: 'Tick off what you did and plan tomorrow.',
       scheduledDate: _next(21, 0),
       notificationDetails: const NotificationDetails(android: _reminders),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
       payload: 'end_of_day',
     );
@@ -90,7 +90,7 @@ class Notifications {
       body: 'Same scale, before breakfast. Log it in Move.',
       scheduledDate: _next(8, 0, weekday: DateTime.sunday),
       notificationDetails: const NotificationDetails(android: _reminders),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
       payload: 'weigh_in',
     );
@@ -133,7 +133,7 @@ class Notifications {
           body: it['title'] as String,
           scheduledDate: at,
           notificationDetails: const NotificationDetails(android: _reminders),
-          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           payload: 'schedule',
         );
       }
