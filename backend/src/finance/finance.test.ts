@@ -278,3 +278,33 @@ describe("GmailClient network retries", () => {
     expect(calls).toBe(3); // token (fail, retry) + search
   });
 });
+
+describe("GmailClient.historyAdded", () => {
+  const client = (pages: unknown[], seen: URL[]) => {
+    let i = 0;
+    const fetchFn = (async (input: Parameters<typeof fetch>[0]) => {
+      const url = new URL(String(input));
+      if (url.hostname === "oauth2.googleapis.com") return new Response(JSON.stringify({ access_token: "t", expires_in: 3600 }));
+      seen.push(url);
+      return new Response(JSON.stringify(pages[i++]));
+    }) as typeof fetch;
+    return new GmailClient({ clientId: "c", clientSecret: "s", refreshToken: "r" }, fetchFn);
+  };
+  it("lists messages whose read or inbox label changed, across pages, and asks for all three change types", async () => {
+    const seen: URL[] = [];
+    const g = client([
+      { historyId: "20", nextPageToken: "p2", history: [
+        { labelsRemoved: [{ message: { id: "a" }, labelIds: ["UNREAD"] }] },
+        { labelsAdded: [{ message: { id: "b" }, labelIds: ["STARRED"] }] },
+      ] },
+      { historyId: "21", history: [{ labelsRemoved: [{ message: { id: "c" }, labelIds: ["INBOX"] }] }, { messagesAdded: [{ message: { id: "s", labelIds: ["SENT"] } }] }] },
+    ], seen);
+    expect(await g.historyAdded("10")).toEqual({ added: false, historyId: "21", changed: ["a", "c"] });
+    expect(seen[0]!.searchParams.getAll("historyTypes")).toEqual(["messageAdded", "labelAdded", "labelRemoved"]);
+    expect(seen[1]!.searchParams.get("pageToken")).toBe("p2");
+  });
+  it("reports new inbox mail", async () => {
+    const g = client([{ historyId: "30", history: [{ messagesAdded: [{ message: { id: "n", labelIds: ["INBOX", "UNREAD"] } }] }] }], []);
+    expect(await g.historyAdded("10")).toMatchObject({ added: true, historyId: "30" });
+  });
+});

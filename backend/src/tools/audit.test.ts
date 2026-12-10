@@ -16,7 +16,7 @@ describe("audit 5: Apply only reports success after the change is saved", () => 
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
     const real = repo.addMeal.bind(repo);
-    repo.addMeal = async (u, m) => { await gate; return real(u, m); };
+    repo.addMeal = async (u, m, i) => { await gate; return real(u, m, i); };
     const first = applyProposal(id, { uid: UID, repo, timeZone: TZ, now: NOW });
     await new Promise((r) => setTimeout(r, 5));
     expect((await repo.getProposal(UID, id))!.status).toBe("applying");
@@ -26,6 +26,33 @@ describe("audit 5: Apply only reports success after the change is saved", () => 
     expect((await first).ok).toBe(true);
     expect((await repo.getProposal(UID, id))!.status).toBe("applied");
     expect((await repo.listMeals(UID, "2026-11-15")).filter((m) => m.food === "eba")).toHaveLength(1);
+  });
+  it("a retry after a crash between saving and marking applied doesn't save a second copy", async () => {
+    const repo = seededRepo();
+    const ctx = { uid: UID, repo, timeZone: TZ, now: NOW };
+    const realFinish = repo.finishProposal.bind(repo);
+    const realClaim = repo.claimProposal.bind(repo);
+    const count = async () => (await repo.listMeals(UID, "2026-11-15")).filter((m) => m.food === "eba").length;
+    const check = async (tool: string, args: Record<string, unknown>, saved: () => Promise<number>) => {
+      const r = (await runTool(tool, args, { ...ctx, source: "chat" })) as { proposal_id: string };
+      // The server dies after the change is saved but before the card is marked applied.
+      repo.finishProposal = async () => { throw new Error("instance stopped"); };
+      await expect(applyProposal(r.proposal_id, ctx)).rejects.toThrow("instance stopped");
+      expect((await repo.getProposal(UID, r.proposal_id))!.status).toBe("applying");
+      // Two minutes later the claim has expired and the user taps Apply again.
+      repo.finishProposal = realFinish;
+      repo.claimProposal = (u, id) => realClaim(u, id, -1);
+      expect((await applyProposal(r.proposal_id, ctx)).ok).toBe(true);
+      repo.claimProposal = realClaim;
+      expect(await saved()).toBe(1);
+    };
+    await check("log_meal", { slot: "lunch", food: "eba", kcal: 700 }, count);
+    await check("add_task", { title: "Call the bank", date: "2026-11-16" }, async () =>
+      (await repo.listTasks(UID, "2026-11-16", "2026-11-16")).filter((t) => t.title === "Call the bank").length);
+    await check("save_draft", { text: "Shipping day", date: "2026-11-15" }, async () =>
+      (await repo.listDrafts(UID, "2026-11-15", "2026-11-15")).filter((d) => d.text === "Shipping day").length);
+    await check("log_transaction", { direction: "out", amount_naira: 1500, counterparty: "Mama Put", category: "food", date: "2026-11-15" }, async () =>
+      (await repo.listTransactions(UID, "2026-11-15", "2026-11-15")).filter((t) => t.counterparty === "Mama Put").length);
   });
   it("a failed write marks the card failed, never applied", async () => {
     const repo = seededRepo();

@@ -110,13 +110,14 @@ export class GmailClient {
     return j.access_token;
   }
 
-  private get(path: string, params: Record<string, string> = {}) {
+  private get(path: string, params: Record<string, string | string[]> = {}) {
     return this.request("GET", path, params);
   }
 
-  private async request(method: "GET" | "POST", path: string, params: Record<string, string> = {}, body?: unknown) {
+  private async request(method: "GET" | "POST", path: string, params: Record<string, string | string[]> = {}, body?: unknown) {
     const url = new URL(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`);
-    url.search = new URLSearchParams(params).toString();
+    // Arrays become repeated parameters (historyTypes=a&historyTypes=b).
+    url.search = new URLSearchParams(Object.entries(params).flatMap(([k, v]) => (Array.isArray(v) ? v : [v]).map((x) => [k, x]))).toString();
     for (let attempt = 0; ; attempt++) {
       const r = await this.fetchFn(url, {
         method,
@@ -143,19 +144,29 @@ export class GmailClient {
   }
 
   /**
-   * Did any message arrive in the inbox since this history id? One cheap call in the usual case.
+   * What changed since startHistoryId: whether a message arrived in the inbox, and which messages were read,
+   * marked unread, archived or moved back (so read state is checked for those alone, not every open item).
    * Throws GmailHttpError 404 if the id is too old (then do a full sync).
    */
-  async historyAdded(startHistoryId: string): Promise<{ added: boolean; historyId: string }> {
+  async historyAdded(startHistoryId: string): Promise<{ added: boolean; historyId: string; changed: string[] }> {
     let latest = startHistoryId;
     let pageToken: string | undefined;
+    const changed = new Set<string>();
+    type Msg = { id?: string; labelIds?: string[] };
+    type Rec = { messagesAdded?: { message?: Msg }[]; labelsAdded?: { message?: Msg; labelIds?: string[] }[]; labelsRemoved?: { message?: Msg; labelIds?: string[] }[] };
     do {
-      const j = await this.get("history", { startHistoryId, historyTypes: "messageAdded", labelId: "INBOX", maxResults: "100", ...(pageToken ? { pageToken } : {}) });
+      const j = await this.get("history", { startHistoryId, historyTypes: ["messageAdded", "labelAdded", "labelRemoved"], maxResults: "500", ...(pageToken ? { pageToken } : {}) });
       if (j.historyId) latest = String(j.historyId);
-      if ((j.history ?? []).some((h: { messagesAdded?: unknown[] }) => h.messagesAdded?.length)) return { added: true, historyId: latest };
+      for (const h of (j.history ?? []) as Rec[]) {
+        // Sent mail and drafts also add messages; only mail landing in the inbox counts (no labels listed: assume it does).
+        if (h.messagesAdded?.some((a) => !a.message?.labelIds || a.message.labelIds.includes("INBOX"))) return { added: true, historyId: latest, changed: [] };
+        for (const c of [...(h.labelsAdded ?? []), ...(h.labelsRemoved ?? [])]) {
+          if (c.message?.id && c.labelIds?.some((l) => l === "INBOX" || l === "UNREAD")) changed.add(c.message.id);
+        }
+      }
       pageToken = j.nextPageToken;
     } while (pageToken);
-    return { added: false, historyId: latest };
+    return { added: false, historyId: latest, changed: [...changed] };
   }
 
   /** Gmail labels on one message (e.g. INBOX, UNREAD). Empty if the message is gone. */

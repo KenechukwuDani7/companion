@@ -132,7 +132,8 @@ export interface Repo extends FinanceRepo, InboxRepo, UsageRepo {
   getTimetable(uid: string): Promise<Timetable>;
   setDayBlocks(uid: string, day: Weekday, blocks: Block[]): Promise<void>;
   listMeals(uid: string, date: string): Promise<Meal[]>;
-  addMeal(uid: string, meal: Omit<Meal, "id">): Promise<string>;
+  /** With id, writes that record (a retried Apply overwrites instead of adding a second one). */
+  addMeal(uid: string, meal: Omit<Meal, "id">, id?: string): Promise<string>;
   listWeighIns(uid: string, limit: number): Promise<WeighIn[]>;
   /** One weigh-in per date; a second one on the same date replaces it. */
   addWeighIn(uid: string, w: WeighIn): Promise<void>;
@@ -158,11 +159,11 @@ export interface Repo extends FinanceRepo, InboxRepo, UsageRepo {
    */
   replaceScheduleSource(uid: string, source: string, items: ScheduleItem[]): Promise<{ saved: number; removed: number }>;
   listTasks(uid: string, from: string, to: string): Promise<Task[]>;
-  addTask(uid: string, t: Omit<Task, "id">): Promise<string>;
+  addTask(uid: string, t: Omit<Task, "id">, id?: string): Promise<string>;
   setTaskDone(uid: string, id: string, done: boolean): Promise<boolean>;
   deleteTask(uid: string, id: string): Promise<boolean>;
   listDrafts(uid: string, from: string, to: string): Promise<Draft[]>;
-  addDraft(uid: string, d: Omit<Draft, "id">): Promise<string>;
+  addDraft(uid: string, d: Omit<Draft, "id">, id?: string): Promise<string>;
   updateDraft(uid: string, id: string, patch: { text?: string; date?: string; posted?: boolean }): Promise<boolean>;
   deleteDraft(uid: string, id: string): Promise<boolean>;
   /** Steps per day from the phone's step counter; later uploads replace a day's count. */

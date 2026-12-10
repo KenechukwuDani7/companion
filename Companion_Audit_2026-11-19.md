@@ -56,3 +56,16 @@
 - **Audit scope:** Read-only review of project and production configuration evidence. Application code and production systems were outside the change scope.
 
 **Fix order** — Make ledger splits and corrections consistent, then make timetable replacement and Apply recoverable. Keep action-required mail visible and retry classifications. Remove empty sync scans, instrument spend, then run the Android usability and notification checks.
+
+## Status, 10 December 2026
+
+Commit `9469dc1` and the inbox and notification commits after it fixed findings 1–13 and most other items. A re-check of the code found three remaining gaps, now fixed:
+
+- **Apply after a crash (finding 5).** If the server stopped after saving a change but before marking the card applied, a retry after the 2-minute claim expired saved it a second time. Meals, tasks, drafts and manual transactions created by Apply are now keyed by the proposal, so a retry overwrites the same record. Test: `backend/src/tools/audit.test.ts`.
+- **Read-state checks on every read or archive (operating spend, sync overlap).** Each Gmail notification without new mail read the labels of every open item from the last 30 days. Gmail's history now reports which messages had their read or inbox labels changed, and only those are checked. The daily job still checks everything as a repair pass. Tests: `backend/src/inbox/push.test.ts`, `backend/src/finance/finance.test.ts`.
+- **Balance reconciliation read the balance-change ledger twice per run.** It now reads it once.
+
+Still open:
+
+- Inbox and Today queries filter by account, kind and visibility in memory after reading up to three times the limit. Moving these into indexed Firestore queries needs composite indexes deployed first.
+- Live billing, budgets and the Android handset checks (TalkBack, reminders under HyperOS battery limits, push registration after restart) need a real device and the cloud consoles.

@@ -4,8 +4,8 @@ import { GmailHttpError, type MailMessage } from "../finance/gmail.js";
 import { TZ, UID } from "../test/fixtures.js";
 import { GmailPush, type PushGmail } from "./push.js";
 
-function fakeGmail(address: string, msgs: MailMessage[], opts: { added?: boolean; historyGone?: boolean } = {}) {
-  const calls = { search: 0, history: 0, watch: 0 };
+function fakeGmail(address: string, msgs: MailMessage[], opts: { added?: boolean; historyGone?: boolean; changed?: string[]; labels?: Record<string, string[]> } = {}) {
+  const calls = { search: 0, history: 0, watch: 0, labels: 0 };
   const g: PushGmail & { calls: typeof calls } = {
     calls,
     address: async () => address,
@@ -14,10 +14,10 @@ function fakeGmail(address: string, msgs: MailMessage[], opts: { added?: boolean
     historyAdded: async (start: string) => {
       calls.history++;
       if (opts.historyGone) throw new GmailHttpError("gone", 404);
-      return { added: Boolean(opts.added), historyId: String(BigInt(start) + 5n) };
+      return { added: Boolean(opts.added), historyId: String(BigInt(start) + 5n), changed: opts.changed ?? [] };
     },
     watch: async () => { calls.watch++; return { historyId: "1000", expiration: "2026-11-25T00:00:00.000Z" }; },
-    labels: async () => ["INBOX", "UNREAD"],
+    labels: async (id: string) => { calls.labels++; return opts.labels?.[id] ?? ["INBOX", "UNREAD"]; },
   };
   return g;
 }
@@ -47,6 +47,26 @@ describe("GmailPush", () => {
     expect(work.calls.search).toBe(searches);
     expect((await repo.getInboxSync(UID, "work"))?.historyId).toBe("1005");
     expect(await push.onNotification({ emailAddress: "me@bent.com.ng", historyId: 1003 })).toEqual({ account: "work", skipped: "already handled" });
+  });
+
+  it("a read or archive checks only the messages Gmail says changed", async () => {
+    const other: MailMessage = { ...workMail, id: "w2", subject: "Your AWS Activate Credits are approved (2)" };
+    const labels: Record<string, string[]> = {};
+    const changed: string[] = [];
+    const work = fakeGmail("me@bent.com.ng", [workMail, other], { added: false, changed, labels });
+    const { repo, push } = make({ work });
+    await push.daily();
+    expect((await repo.listInbox(UID, { account: "work" })).filter((i) => !i.doneAt)).toHaveLength(2);
+    // A notification about some other message: no label reads at all.
+    work.calls.labels = 0;
+    await push.onNotification({ emailAddress: "me@bent.com.ng", historyId: 1001 });
+    expect(work.calls.labels).toBe(0);
+    // w1 is archived: only w1 is read back, and it leaves "Needs you".
+    labels.w1 = ["UNREAD"];
+    changed.push("w1");
+    expect(await push.onNotification({ emailAddress: "me@bent.com.ng", historyId: 1010 })).toMatchObject({ newMail: false, markedDone: 1 });
+    expect(work.calls.labels).toBe(1);
+    expect((await repo.listInbox(UID, { account: "work" })).filter((i) => !i.doneAt).map((i) => i.gmailId)).toEqual(["w2"]);
   });
 
   it("new mail triggers a sync; OPay is synced only when an OPay email arrived", async () => {

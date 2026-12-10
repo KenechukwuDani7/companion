@@ -75,8 +75,8 @@ export class GmailPush {
         const h = await gmail.historyAdded(state.historyId);
         if (!h.added) {
           await repo.setInboxSync(uid, account, { ...state, historyId: maxId(h.historyId, notified) });
-          // Probably a read or archive: drop those from "Needs you".
-          const read = await refreshReadState({ uid, account, repo, gmail });
+          // Probably a read or archive: check just the messages that changed (the daily run checks everything).
+          const read = await refreshReadState({ uid, account, repo, gmail, gmailIds: h.changed });
           return { account, newMail: false, ...(read.done ? { markedDone: read.done } : {}) };
         }
       } catch (err) {

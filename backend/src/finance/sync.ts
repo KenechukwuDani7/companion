@@ -77,10 +77,9 @@ const userOwned = (t: Transaction) => t.categorySource === "user" || Boolean(t.s
 export async function reconcileBalanceChanges(repo: FinanceRepo, uid: string, now: string) {
   const emails = await repo.listTransactionsBySource(uid, "opay_email", "2000-01-01");
   const gaps = inferBalanceGaps(emails).filter((g) => g.before.date >= FIRST_SYNC_DATE);
-  const existing = new Map(
-    (await repo.listTransactionsBySource(uid, "opay_balance", "2000-01-01")).filter((t) => !t.splitFrom).map((t) => [t.id, t]),
-  );
-  const parts = (await repo.listTransactionsBySource(uid, "opay_balance", "2000-01-01")).filter((t) => t.splitFrom);
+  const balance = await repo.listTransactionsBySource(uid, "opay_balance", "2000-01-01");
+  const existing = new Map(balance.filter((t) => !t.splitFrom).map((t) => [t.id, t]));
+  const parts = balance.filter((t) => t.splitFrom);
   let added = 0, updated = 0, removed = 0, review = 0;
   /**
    * A balance change the user had explained no longer matches OPay (a late email covers some or all of it).

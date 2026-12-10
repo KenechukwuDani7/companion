@@ -76,7 +76,7 @@ export class MemoryRepo implements Repo {
   async listMeals(uid: string, date: string) {
     return [...this.u(uid).meals].filter(([, m]) => m.date === date).map(([id, m]) => ({ id, ...structuredClone(m) }));
   }
-  async addMeal(uid: string, meal: Omit<Meal, "id">) { const id = randomUUID(); this.u(uid).meals.set(id, structuredClone(meal)); return id; }
+  async addMeal(uid: string, meal: Omit<Meal, "id">, given?: string) { const id = given ?? randomUUID(); this.u(uid).meals.set(id, structuredClone(meal)); return id; }
   async listWeighIns(uid: string, limit: number) {
     return [...this.u(uid).weighins.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-limit).map((w) => structuredClone(w));
   }
@@ -128,7 +128,7 @@ export class MemoryRepo implements Repo {
     return [...this.u(uid).tasks].map(([id, t]) => ({ id, ...structuredClone(t) }))
       .filter((t) => t.date >= from && t.date <= to).sort((a, b) => `${a.date}${a.createdAt}`.localeCompare(`${b.date}${b.createdAt}`));
   }
-  async addTask(uid: string, t: Omit<Task, "id">) { const id = randomUUID(); this.u(uid).tasks.set(id, structuredClone(t)); return id; }
+  async addTask(uid: string, t: Omit<Task, "id">, given?: string) { const id = given ?? randomUUID(); this.u(uid).tasks.set(id, structuredClone(t)); return id; }
   async setTaskDone(uid: string, id: string, done: boolean) {
     const t = this.u(uid).tasks.get(id); if (!t) return false;
     if (done) t.doneAt = new Date().toISOString(); else delete t.doneAt; return true;
@@ -138,7 +138,7 @@ export class MemoryRepo implements Repo {
     return [...this.u(uid).drafts].map(([id, d]) => ({ id, ...structuredClone(d) }))
       .filter((d) => d.date >= from && d.date <= to).sort((a, b) => `${a.date}${a.createdAt}`.localeCompare(`${b.date}${b.createdAt}`));
   }
-  async addDraft(uid: string, d: Omit<Draft, "id">) { const id = randomUUID(); this.u(uid).drafts.set(id, structuredClone(d)); return id; }
+  async addDraft(uid: string, d: Omit<Draft, "id">, given?: string) { const id = given ?? randomUUID(); this.u(uid).drafts.set(id, structuredClone(d)); return id; }
   async updateDraft(uid: string, id: string, p: { text?: string; date?: string; posted?: boolean }) {
     const d = this.u(uid).drafts.get(id); if (!d) return false;
     if (p.text !== undefined) d.text = p.text;

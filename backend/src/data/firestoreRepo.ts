@@ -70,9 +70,16 @@ export class FirestoreRepo implements Repo {
     return q.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Meal, "id">) }));
   }
 
-  async addMeal(uid: string, meal: Omit<Meal, "id">): Promise<string> {
-    const ref = await this.user(uid).collection("meals").add(meal);
-    return ref.id;
+  async addMeal(uid: string, meal: Omit<Meal, "id">, id?: string): Promise<string> {
+    return this.addTo(uid, "meals", meal, id);
+  }
+
+  /** Adds a record; with an id, sets that one, so repeating the call never makes a second record. */
+  private async addTo(uid: string, collection: string, data: object, id?: string): Promise<string> {
+    const col = this.user(uid).collection(collection);
+    if (!id) return (await col.add(data)).id;
+    await col.doc(id).set(data);
+    return id;
   }
 
   async listWeighIns(uid: string, limit: number): Promise<WeighIn[]> {
@@ -184,8 +191,8 @@ export class FirestoreRepo implements Repo {
       .sort((a, b) => `${a.date}${a.createdAt}`.localeCompare(`${b.date}${b.createdAt}`));
   }
 
-  async addTask(uid: string, t: Omit<Task, "id">): Promise<string> {
-    return (await this.user(uid).collection("tasks").add(t)).id;
+  async addTask(uid: string, t: Omit<Task, "id">, id?: string): Promise<string> {
+    return this.addTo(uid, "tasks", t, id);
   }
 
   async setTaskDone(uid: string, id: string, done: boolean): Promise<boolean> {
@@ -208,8 +215,8 @@ export class FirestoreRepo implements Repo {
       .sort((a, b) => `${a.date}${a.createdAt}`.localeCompare(`${b.date}${b.createdAt}`));
   }
 
-  async addDraft(uid: string, d: Omit<Draft, "id">): Promise<string> {
-    return (await this.user(uid).collection("drafts").add(d)).id;
+  async addDraft(uid: string, d: Omit<Draft, "id">, id?: string): Promise<string> {
+    return this.addTo(uid, "drafts", d, id);
   }
 
   async updateDraft(uid: string, id: string, p: { text?: string; date?: string; posted?: boolean }): Promise<boolean> {

@@ -34,6 +34,8 @@ export interface ToolContext {
     attachments?: { filename: string; pages?: number; text?: string; error?: string }[];
     other_attachments_not_read?: string[];
   }>;
+  /** Set when applying a proposal: records it creates are keyed by it, so a retried Apply can't add them twice. */
+  proposalId?: string;
   /** Photos attached to the current message (typed chat only). */
   photos?: Photo[];
   /** Gemma meal-photo estimates (absent if the NVIDIA key isn't configured). */
@@ -173,7 +175,7 @@ const logMeal = defineWrite({
   },
   async apply(a, ctx) {
     const time = new Intl.DateTimeFormat("en-GB", { timeZone: ctx.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(ctx.now ?? new Date());
-    await ctx.repo.addMeal(ctx.uid, { date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), slot: a.slot, food: a.food, kcal: Math.round(a.kcal), time });
+    await ctx.repo.addMeal(ctx.uid, { date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), slot: a.slot, food: a.food, kcal: Math.round(a.kcal), time }, ctx.proposalId && `p-${ctx.proposalId}`);
   },
 });
 
@@ -215,7 +217,7 @@ const logTx = defineWrite({
   },
   async apply(a, ctx) {
     await ctx.repo.addTransactionsIfNew(ctx.uid, [{
-      id: `manual-${randomUUID()}`, date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), direction: a.direction,
+      id: `manual-${ctx.proposalId ?? randomUUID()}`, date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), direction: a.direction,
       amountKobo: Math.round(a.amount_naira * 100), counterparty: a.counterparty, category: a.category as never, categorySource: "user",
       source: "manual", createdAt: (ctx.now ?? new Date()).toISOString(),
     }]);
@@ -391,7 +393,7 @@ const addTask = defineWrite({
     return `Add task for ${resolveDate(a.date ?? "tomorrow", ctx.timeZone, ctx.now)}: ${a.title.trim()}`;
   },
   async apply(a, ctx) {
-    await ctx.repo.addTask(ctx.uid, { date: resolveDate(a.date ?? "tomorrow", ctx.timeZone, ctx.now), title: a.title.trim(), createdAt: (ctx.now ?? new Date()).toISOString() });
+    await ctx.repo.addTask(ctx.uid, { date: resolveDate(a.date ?? "tomorrow", ctx.timeZone, ctx.now), title: a.title.trim(), createdAt: (ctx.now ?? new Date()).toISOString() }, ctx.proposalId && `p-${ctx.proposalId}`);
   },
 });
 
@@ -406,7 +408,7 @@ const saveDraft = defineWrite({
     return `Save X draft for ${resolveDate(a.date ?? "today", ctx.timeZone, ctx.now)}: "${t.length > 90 ? `${t.slice(0, 90)}…` : t}" (${t.length} characters)`;
   },
   async apply(a, ctx) {
-    await ctx.repo.addDraft(ctx.uid, { date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), text: a.text.trim(), createdAt: (ctx.now ?? new Date()).toISOString() });
+    await ctx.repo.addDraft(ctx.uid, { date: resolveDate(a.date ?? "today", ctx.timeZone, ctx.now), text: a.text.trim(), createdAt: (ctx.now ?? new Date()).toISOString() }, ctx.proposalId && `p-${ctx.proposalId}`);
   },
 });
 
@@ -778,8 +780,11 @@ export type ApplyResult =
   | { ok: true; proposal: Proposal }
   | { ok: false; status: 404 | 409 | 422; error: string; current?: string };
 
-/** Applies a pending proposal (user tapped Apply). Safe against double taps. */
-/** An Apply that hasn't finished in 2 minutes is treated as crashed and can be retried. */
+/**
+ * Applies a pending proposal (user tapped Apply). Safe against double taps, and against a retry after a crash
+ * between saving the change and marking it applied: records are keyed by the proposal, so the retry overwrites them.
+ * An Apply that hasn't finished in 2 minutes is treated as crashed and can be retried.
+ */
 const APPLY_LEASE_MS = 120_000;
 
 export async function applyProposal(id: string, ctx: Omit<ToolContext, "source">): Promise<ApplyResult> {
@@ -795,7 +800,7 @@ export async function applyProposal(id: string, ctx: Omit<ToolContext, "source">
     return { ok: false, status: 409, error: claim.status === "applying" ? "still applying; try again in a moment" : `proposal is already ${claim.status}`, current: claim.status };
   }
   try {
-    await write.apply(args.data, { ...ctx, source: p.source });
+    await write.apply(args.data, { ...ctx, source: p.source, proposalId: id });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     await ctx.repo.finishProposal(ctx.uid, id, "failed", msg);
